@@ -1,6 +1,7 @@
 ---
 import { t } from '../../lib/typo';
 import { nota } from '../../content/site';
+import NotaLogo from './NotaLogo.astro';
 
 interface Props {
   // ink — тёмный блок в цветах сайта; brand — фирменные цвета Nota (сине-серый и оранжевый).
@@ -14,7 +15,8 @@ const { tone = 'ink' } = Astro.props;
     <div class:list={['nota', `nota--${tone}`]}>
       <div class="nota__text">
         <p class="eyebrow">{nota.tag}</p>
-        <h2 id="nota-title" class="h2">{nota.title}</h2>
+        <div class="nota__logo"><NotaLogo height={44} color="#ffffff" /></div>
+        <h2 id="nota-title" class="h2"><span class="sr-only">Nota — </span>{nota.heading}</h2>
         <p class="lead">{t(nota.line)}</p>
         <div class="nota__actions">
           <a class="btn btn--primary" href={nota.link.href} target="_blank" rel="noopener">{nota.link.label}</a>
@@ -56,6 +58,9 @@ const { tone = 'ink' } = Astro.props;
   .nota__text {
     display: grid;
     gap: var(--s-4);
+  }
+  .nota__logo {
+    margin: var(--s-1) 0 var(--s-1);
   }
   .nota__actions {
     display: flex;
