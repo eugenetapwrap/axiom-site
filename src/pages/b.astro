@@ -7,7 +7,7 @@ import ProofBlock from '../components/s/ProofBlock.astro';
 import StartBlock from '../components/s/StartBlock.astro';
 import Footer from '../components/s/Footer.astro';
 import Scheme from '../components/schemes/Scheme.astro';
-import { modelScheme, auditScheme, accountingScheme } from '../content/schemes';
+import { modelScheme, auditScheme, accountingScheme, docsScheme } from '../content/schemes';
 import { t } from '../lib/typo';
 import { meta, brand, nav, cta, heroes, services, path, sections } from '../content/site';
 
@@ -15,6 +15,7 @@ const hero = heroes.b;
 const schemeFor: Record<string, { title: string; lead: string } | undefined> = {
   model: sections.model,
   audit: sections.audit,
+  docs: sections.docs,
   control: sections.control,
 };
 
@@ -104,6 +105,7 @@ const life = [
                       <p class="step__schemeLead">{t(sc.lead)}</p>
                       {s.id === 'model' && <Scheme id="b-model" data={modelScheme} label="Из чего состоит финансовая модель" />}
                       {s.id === 'audit' && <Scheme id="b-audit" data={auditScheme} label="Как мы проверяем финансовую модель" />}
+                      {s.id === 'docs' && <Scheme id="b-docs" data={docsScheme} label="Как мы разбираем архив документов" />}
                       {s.id === 'control' && <Scheme id="b-control" data={accountingScheme} label="Что даёт управленческий учёт" />}
                     </div>
                   )}
