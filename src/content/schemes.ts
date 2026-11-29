@@ -157,7 +157,7 @@ export const modelScheme: SchemeData = {
 export const auditScheme: SchemeData = {
   defaultId: 'register',
   flow: true,
-  color: '#2f5d9e',
+  color: '#a8363a',
   columns: [
     {
       title: 'Подготовка',
@@ -259,7 +259,7 @@ export const auditScheme: SchemeData = {
 export const accountingScheme: SchemeData = {
   defaultId: 'cost',
   flow: true,
-  color: '#6b4c9a',
+  color: '#2f5d9e',
   labels: { inside: 'Что вы получаете', why: 'На какой вопрос отвечает', who: 'Кому полезно' },
   columns: [
     {

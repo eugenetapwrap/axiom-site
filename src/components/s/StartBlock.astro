@@ -22,9 +22,13 @@ import LeadForm from '../LeadForm.astro';
         ))
       }
     </ol>
-    <ul class="terms">
-      {steps.terms.map((x) => <li class:list={{ tbd: x.tbd }}>{t(x.text)}</li>)}
-    </ul>
+    {
+      steps.terms.length > 0 && (
+        <ul class="terms">
+          {steps.terms.map((x) => <li class:list={{ tbd: x.tbd }}>{t(x.text)}</li>)}
+        </ul>
+      )
+    }
   </div>
 </section>
 

@@ -24,10 +24,8 @@ const hero = heroes.a;
         <div class="hero__text">
           <p class="eyebrow">{hero.eyebrow}</p>
           <h1 id="hero-title" class="hero__title">{t(hero.title)}</h1>
-          <p class="hero__lead">{t(hero.lead)}</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href={cta.href}>{cta.label}</a>
-            <a class="btn btn--secondary" href="#model">Как устроена модель</a>
           </div>
         </div>
         <nav class="index" id="services" aria-label="Услуги">
@@ -69,19 +67,19 @@ const hero = heroes.a;
     </section>
 
 
-    <ServiceSection id="model" schemeTitle={sections.model.title} schemeLead={sections.model.lead}>
+    <ServiceSection id="model" schemeTitle={sections.model.title} schemeLead={sections.model.lead} soft>
       <Scheme id="d-model" data={modelScheme} label="Из чего состоит финансовая модель" />
     </ServiceSection>
 
-    <ServiceSection id="audit" schemeTitle={sections.audit.title} schemeLead={sections.audit.lead} soft>
+    <ServiceSection id="audit" schemeTitle={sections.audit.title} schemeLead={sections.audit.lead}>
       <Scheme id="d-audit" data={auditScheme} label="Как мы проверяем финансовую модель" />
     </ServiceSection>
 
-    <ServiceSection id="control" schemeTitle={sections.control.title} schemeLead={sections.control.lead}>
+    <ServiceSection id="control" schemeTitle={sections.control.title} schemeLead={sections.control.lead} soft>
       <Scheme id="d-control" data={accountingScheme} label="Что даёт управленческий учёт" />
     </ServiceSection>
 
-    <ServiceSection id="tasks" soft />
+    <ServiceSection id="tasks" />
 
     <NotaBlock tone="brand" />
     <ProofBlock />
@@ -117,11 +115,6 @@ const hero = heroes.a;
     line-height: var(--lh-tight);
     letter-spacing: -0.025em;
     max-width: 14ch;
-  }
-  .hero__lead {
-    font-size: var(--fs-lg);
-    color: var(--c-ink-2);
-    max-width: 44ch;
   }
   .hero__actions {
     display: flex;
