@@ -2,7 +2,7 @@
 // Интерактивная схема: колонки блоков, по нажатию на блок — описание.
 // Одна разметка для модели, аудита и учёта, чтобы все схемы выглядели одинаково.
 import { t } from '../../lib/typo';
-import { roleLabels, type Role, type SchemeData } from '../../content/schemes';
+import type { SchemeData } from '../../content/schemes';
 
 interface Props {
   id: string;
@@ -11,8 +11,6 @@ interface Props {
 }
 const { id, data, label } = Astro.props;
 const cols = data.columns.length;
-const roles = Object.keys(roleLabels) as Role[];
-const usedRoles = roles.filter((r) => data.columns.some((c) => c.blocks.some((b) => b.role === r)));
 const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому полезно', ...data.labels };
 ---
 
@@ -28,7 +26,7 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
             {col.blocks.map((b) => (
               <button
                 type="button"
-                class:list={['ms__block', b.role ? `role-${b.role}` : 'role-none']}
+                class="ms__block"
                 data-target={`${id}-${b.id}`}
                 aria-pressed={b.id === data.defaultId ? 'true' : 'false'}
                 aria-controls={`${id}-${b.id}`}
@@ -43,19 +41,6 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
     }
   </div>
 
-  {
-    usedRoles.length > 0 && (
-      <ul class="ms__legend" aria-label="Роли блоков">
-        {usedRoles.map((r) => (
-          <li class={`role-${r}`}>
-            <i aria-hidden="true" />
-            {roleLabels[r]}
-          </li>
-        ))}
-      </ul>
-    )
-  }
-
   <div class="ms__panels" aria-live="polite">
     {
       data.columns.flatMap((col) =>
@@ -63,12 +48,6 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
           <section class="ms__panel" id={`${id}-${b.id}`} hidden={b.id !== data.defaultId} aria-label={b.title}>
             <div class="ms__panelHead">
               <p class="ms__panelTitle">{b.title}</p>
-              {b.role && (
-                <span class={`ms__chip role-${b.role}`}>
-                  <i aria-hidden="true" />
-                  {roleLabels[b.role]}
-                </span>
-              )}
             </div>
             <div class="ms__panelGrid">
               <div>
@@ -122,22 +101,9 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
 
 <style>
   .ms {
-    --r-input: #3b6fd4;
-    --r-calc: #7a828c;
-    --r-result: var(--c-accent);
-    --r-analysis: #7b55c7;
-    --r-report: #2f8f9d;
-    --r-control: #c27a1a;
     display: grid;
     gap: var(--s-4);
   }
-  .role-input { --rc: var(--r-input); }
-  .role-calc { --rc: var(--r-calc); }
-  .role-result { --rc: var(--r-result); }
-  .role-analysis { --rc: var(--r-analysis); }
-  .role-report { --rc: var(--r-report); }
-  .role-control { --rc: var(--r-control); }
-  .role-none { --rc: var(--c-accent); }
 
   .ms__map {
     display: grid;
@@ -198,7 +164,7 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
     width: 100%;
     padding: 10px 12px 10px 14px;
     border: 1px solid var(--c-line);
-    border-left: 3px solid var(--rc);
+    border-left: 3px solid var(--c-accent);
     border-radius: var(--r-md);
     background: var(--c-surface);
     color: var(--c-ink);
@@ -209,11 +175,11 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
   }
   .ms__block:hover {
     border-color: var(--c-ink-2);
-    border-left-color: var(--rc);
+    border-left-color: var(--c-accent);
   }
   .ms__block[aria-pressed='true'] {
     border-color: var(--c-ink);
-    border-left-color: var(--rc);
+    border-left-color: var(--c-accent);
     background: var(--c-accent-soft);
   }
   .ms__blockTitle {
@@ -225,26 +191,6 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
     font-size: var(--fs-xs);
     color: var(--c-muted);
     line-height: 1.35;
-  }
-  .ms__legend {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-4);
-    font-size: var(--fs-xs);
-    color: var(--c-muted);
-  }
-  .ms__legend li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .ms__legend i,
-  .ms__chip i {
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-    background: var(--rc);
   }
   .ms__panel {
     padding: var(--s-5);
@@ -262,16 +208,6 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
   .ms__panelTitle {
     font-size: var(--fs-xl);
     font-weight: 600;
-  }
-  .ms__chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 2px 8px;
-    border: 1px solid var(--c-line);
-    border-radius: 999px;
-    font-size: var(--fs-xs);
-    color: var(--c-ink-2);
   }
   .ms__panelGrid {
     display: grid;
