@@ -1,5 +1,5 @@
 ---
-// Финал страницы: вопросы и ответы в две колонки, затем «Как начать работу» рядом с формой заявки.
+// Финал страницы: «Как начать работу» рядом с формой заявки, затем вопросы и ответы в две колонки.
 import { t } from '../../lib/typo';
 import { steps, faq, request } from '../../content/site';
 import LeadForm from '../LeadForm.astro';
@@ -8,30 +8,7 @@ const half = Math.ceil(faq.items.length / 2);
 const faqCols = [faq.items.slice(0, half), faq.items.slice(half)];
 ---
 
-<section class="section" id="faq" aria-labelledby="faq-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">{faq.eyebrow}</p>
-      <h2 id="faq-title" class="h2">{faq.title}</h2>
-    </div>
-    <div class="faq">
-      {
-        faqCols.map((col) => (
-          <div class="faq__col">
-            {col.map((item) => (
-              <details class:list={{ tbd: item.tbd }}>
-                <summary>{t(item.q)}</summary>
-                <p>{t(item.a)}</p>
-              </details>
-            ))}
-          </div>
-        ))
-      }
-    </div>
-  </div>
-</section>
-
-<section class="section section--soft" id="request" aria-labelledby="start-title">
+<section class="section" id="request" aria-labelledby="start-title">
   <div class="container start">
     <div class="start__left" id="start">
       <p class="eyebrow">{steps.eyebrow}</p>
@@ -72,6 +49,29 @@ const faqCols = [faq.items.slice(0, half), faq.items.slice(half)];
         privacy={request.privacy}
         demoNote={request.demoNote}
       />
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{faq.eyebrow}</p>
+      <h2 id="faq-title" class="h2">{faq.title}</h2>
+    </div>
+    <div class="faq">
+      {
+        faqCols.map((col) => (
+          <div class="faq__col">
+            {col.map((item) => (
+              <details class:list={{ tbd: item.tbd }}>
+                <summary>{t(item.q)}</summary>
+                <p>{t(item.a)}</p>
+              </details>
+            ))}
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
@@ -204,7 +204,7 @@ const faqCols = [faq.items.slice(0, half), faq.items.slice(half)];
   }
   .start__form {
     padding: clamp(20px, 3vw, 36px);
-    background: var(--c-surface);
+    background: var(--c-bg-soft);
     border: 1px solid var(--c-line);
     border-radius: var(--r-lg);
   }

@@ -14,8 +14,8 @@ export const nav = [
   { href: '#services', label: 'Услуги' },
   { href: '#nota', label: 'Nota' },
   { href: '#results', label: 'Результаты' },
-  { href: '#faq', label: 'Вопросы' },
   { href: '#request', label: 'Контакты' },
+  { href: '#faq', label: 'Вопросы' },
 ];
 
 export const cta = { href: '#request', label: 'Обсудить проект', short: 'Заявка' };
