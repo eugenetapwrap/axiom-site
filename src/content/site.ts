@@ -223,3 +223,14 @@ export const path = [
   { num: '3', title: 'Управленческий учёт', text: 'Контроль платежей на стройке' },
   { num: '✓', title: 'Разовые задачи', text: 'Объект, подрядчик, налоги' },
 ];
+
+// Этапы проекта и услуги на каждом этапе (вариант D, из схемы «Жизнь проекта» варианта B).
+export const lifecycle = {
+  title: 'Услуги на каждом этапе проекта',
+  stages: [
+    { stage: 'Земля и идея', services: [{ id: 'model', label: 'Финансовая модель' }] },
+    { stage: 'Решение и деньги', services: [{ id: 'model', label: 'Финансовая модель' }, { id: 'audit', label: 'Аудит финмодели' }] },
+    { stage: 'Стройка', services: [{ id: 'control', label: 'Управленческий учёт' }, { id: 'nota', label: 'Nota' }] },
+    { stage: 'Продажи и сдача', services: [{ id: 'control', label: 'Управленческий учёт' }, { id: 'model', label: 'Модель по факту' }] },
+  ],
+};
