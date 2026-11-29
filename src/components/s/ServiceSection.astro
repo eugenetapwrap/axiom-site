@@ -20,8 +20,8 @@ const s = services.find((x) => x.id === id)!;
         <p class="eyebrow">{s.num} · Услуга</p>
         <h2 id={`${s.id}-title`} class="h2">{s.name}</h2>
         <p class="lead">{t(s.line)}</p>
-        {s.note && <p class:list={['svc__note', { tbd: s.note.tbd }]}>{t(s.note.text)}</p>}
       </div>
+      <div class="svc__side">
       <div class="svc__cols">
         <div>
           <p class="svc__label">Когда нужна</p>
@@ -35,6 +35,8 @@ const s = services.find((x) => x.id === id)!;
             {s.result.map((r) => <li>{t(r)}</li>)}
           </ul>
         </div>
+      </div>
+      {s.note && <p class:list={['svc__note', { tbd: s.note.tbd }]}>{t(s.note.text)}</p>}
       </div>
     </div>
 
@@ -71,9 +73,16 @@ const s = services.find((x) => x.id === id)!;
     display: grid;
     gap: var(--s-3);
   }
+  .svc__side {
+    display: grid;
+    gap: var(--s-5);
+    min-width: 0;
+  }
   .svc__note {
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--c-line-strong);
     font-size: var(--fs-sm);
-    color: var(--c-muted);
+    color: var(--c-ink-2);
   }
   .svc__cols {
     display: grid;
