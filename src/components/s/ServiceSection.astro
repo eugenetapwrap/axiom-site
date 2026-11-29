@@ -41,8 +41,10 @@ const s = services.find((x) => x.id === id)!;
     {
       Astro.slots.has('default') && (
         <div class="svc__scheme">
-          {schemeTitle && <h3 class="svc__schemeTitle">{schemeTitle}</h3>}
-          {schemeLead && <p class="svc__schemeLead">{t(schemeLead)}</p>}
+          <div class="svc__schemeHead">
+            {schemeTitle && <h3 class="svc__schemeTitle">{schemeTitle}</h3>}
+            {schemeLead && <p class="svc__schemeLead">{t(schemeLead)}</p>}
+          </div>
           <slot />
         </div>
       )
@@ -128,9 +130,16 @@ const s = services.find((x) => x.id === id)!;
   .svc__schemeTitle {
     font-size: var(--fs-xl);
   }
+  .svc__schemeHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-1) var(--s-5);
+    margin-bottom: var(--s-4);
+  }
   .svc__schemeLead {
-    margin-bottom: var(--s-3);
-    color: var(--c-ink-2);
+    color: var(--c-muted);
     font-size: var(--fs-sm);
   }
 </style>
