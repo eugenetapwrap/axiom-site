@@ -6,8 +6,8 @@ import NotaBlock from '../components/s/NotaBlock.astro';
 import ProofBlock from '../components/s/ProofBlock.astro';
 import StartBlock from '../components/s/StartBlock.astro';
 import Footer from '../components/s/Footer.astro';
-import ModelScheme from '../components/schemes/ModelScheme.astro';
-import SystemScheme from '../components/schemes/SystemScheme.astro';
+import Scheme from '../components/schemes/Scheme.astro';
+import { modelScheme, auditScheme, accountingScheme } from '../content/schemes';
 import { t } from '../lib/typo';
 import { meta, brand, nav, cta, heroes, services, sections, facts } from '../content/site';
 
@@ -70,7 +70,7 @@ const hero = heroes.c;
           <h2 id="model-title" class="h2">{sections.model.title}</h2>
           <p class="lead">{t(sections.model.lead)}</p>
         </div>
-        <ModelScheme id="c-model" />
+        <Scheme id="c-model" data={modelScheme} label="Из чего состоит финансовая модель" />
       </div>
     </section>
 
@@ -81,7 +81,7 @@ const hero = heroes.c;
           <h2 id="control-title" class="h2">{sections.control.title}</h2>
           <p class="lead">{t(sections.control.lead)}</p>
         </div>
-        <SystemScheme />
+        <Scheme id="c-control" data={accountingScheme} label="Что даёт управленческий учёт" />
       </div>
     </section>
 

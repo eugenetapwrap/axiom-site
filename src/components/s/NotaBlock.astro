@@ -14,7 +14,7 @@ const { tone = 'ink' } = Astro.props;
     <div class:list={['nota', `nota--${tone}`]}>
       <div class="nota__text">
         <p class="eyebrow">{nota.tag}</p>
-        <h2 id="nota-title" class="h2">{tone === 'brand' ? <Fragment>N<span class="nota__brand-o">o</span>ta{nota.title.slice(4)}</Fragment> : nota.title}</h2>
+        <h2 id="nota-title" class="h2">{nota.title}</h2>
         <p class="lead">{t(nota.line)}</p>
         <div class="nota__actions">
           <a class="btn btn--primary" href={nota.link.href} target="_blank" rel="noopener">{nota.link.label}</a>
@@ -126,9 +126,6 @@ const { tone = 'ink' } = Astro.props;
   .nota--brand .nota__points li::before {
     background: #e8501c;
     color: #fff;
-  }
-  .nota--brand .nota__brand-o {
-    color: #f07a4f;
   }
   .nota__bridge {
     padding-top: var(--s-4);

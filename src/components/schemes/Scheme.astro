@@ -1,20 +1,25 @@
 ---
-// Интерактивная схема финансовой модели: блоки по ходу данных, по нажатию — описание блока.
+// Интерактивная схема: колонки блоков, по нажатию на блок — описание.
+// Одна разметка для модели, аудита и учёта, чтобы все схемы выглядели одинаково.
 import { t } from '../../lib/typo';
-import { modelScheme, roleLabels, type Role } from '../../content/schemes';
+import { roleLabels, type Role, type SchemeData } from '../../content/schemes';
 
 interface Props {
-  id?: string;
+  id: string;
+  data: SchemeData;
+  label: string;
 }
-const { id = 'model-scheme' } = Astro.props;
+const { id, data, label } = Astro.props;
+const cols = data.columns.length;
 const roles = Object.keys(roleLabels) as Role[];
-const usedRoles = roles.filter((r) => modelScheme.columns.some((c) => c.blocks.some((b) => b.role === r)));
+const usedRoles = roles.filter((r) => data.columns.some((c) => c.blocks.some((b) => b.role === r)));
+const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому полезно', ...data.labels };
 ---
 
-<div class="ms" id={id} data-scheme>
-  <div class="ms__map" role="group" aria-label="Из чего состоит финансовая модель">
+<div class="ms" id={id} data-scheme style={`--cols:${cols}`}>
+  <div class:list={['ms__map', { 'ms__map--flow': data.flow }]} role="group" aria-label={label}>
     {
-      modelScheme.columns.map((col, ci) => (
+      data.columns.map((col, ci) => (
         <div class="ms__col">
           <p class="ms__colTitle">
             <span class="mono">{String.fromCharCode(65 + ci)}</span> {col.title}
@@ -23,9 +28,9 @@ const usedRoles = roles.filter((r) => modelScheme.columns.some((c) => c.blocks.s
             {col.blocks.map((b) => (
               <button
                 type="button"
-                class={`ms__block role-${b.role}`}
+                class:list={['ms__block', b.role ? `role-${b.role}` : 'role-none']}
                 data-target={`${id}-${b.id}`}
-                aria-pressed={b.id === modelScheme.defaultId ? 'true' : 'false'}
+                aria-pressed={b.id === data.defaultId ? 'true' : 'false'}
                 aria-controls={`${id}-${b.id}`}
               >
                 <span class="ms__blockTitle">{b.title}</span>
@@ -38,35 +43,46 @@ const usedRoles = roles.filter((r) => modelScheme.columns.some((c) => c.blocks.s
     }
   </div>
 
-  <ul class="ms__legend" aria-label="Роли блоков">
-    {usedRoles.map((r) => <li class={`role-${r}`}><i aria-hidden="true"></i>{roleLabels[r]}</li>)}
-  </ul>
+  {
+    usedRoles.length > 0 && (
+      <ul class="ms__legend" aria-label="Роли блоков">
+        {usedRoles.map((r) => (
+          <li class={`role-${r}`}>
+            <i aria-hidden="true" />
+            {roleLabels[r]}
+          </li>
+        ))}
+      </ul>
+    )
+  }
 
   <div class="ms__panels" aria-live="polite">
     {
-      modelScheme.columns.flatMap((col) =>
+      data.columns.flatMap((col) =>
         col.blocks.map((b) => (
-          <section class="ms__panel" id={`${id}-${b.id}`} hidden={b.id !== modelScheme.defaultId} aria-label={b.title}>
+          <section class="ms__panel" id={`${id}-${b.id}`} hidden={b.id !== data.defaultId} aria-label={b.title}>
             <div class="ms__panelHead">
               <p class="ms__panelTitle">{b.title}</p>
-              <span class={`ms__chip role-${b.role}`}>
-                <i aria-hidden="true" />
-                {roleLabels[b.role]}
-              </span>
+              {b.role && (
+                <span class={`ms__chip role-${b.role}`}>
+                  <i aria-hidden="true" />
+                  {roleLabels[b.role]}
+                </span>
+              )}
             </div>
             <div class="ms__panelGrid">
               <div>
-                <p class="ms__label">Что внутри</p>
+                <p class="ms__label">{L.inside}</p>
                 <ul class="ms__list">
                   {b.inside.map((x) => <li>{t(x)}</li>)}
                 </ul>
               </div>
               <div>
-                <p class="ms__label">Зачем</p>
+                <p class="ms__label">{L.why}</p>
                 <p class="ms__why">{t(b.why)}</p>
               </div>
               <div>
-                <p class="ms__label">Кому полезно</p>
+                <p class="ms__label">{L.who}</p>
                 <ul class="ms__who">
                   {b.who.map((w) => <li>{w}</li>)}
                 </ul>
@@ -121,6 +137,7 @@ const usedRoles = roles.filter((r) => modelScheme.columns.some((c) => c.blocks.s
   .role-analysis { --rc: var(--r-analysis); }
   .role-report { --rc: var(--r-report); }
   .role-control { --rc: var(--r-control); }
+  .role-none { --rc: var(--c-accent); }
 
   .ms__map {
     display: grid;
@@ -128,8 +145,8 @@ const usedRoles = roles.filter((r) => modelScheme.columns.some((c) => c.blocks.s
   }
   @media (min-width: 1040px) {
     .ms__map {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: var(--s-6);
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+      gap: var(--s-5);
     }
   }
   .ms__col {
@@ -138,8 +155,8 @@ const usedRoles = roles.filter((r) => modelScheme.columns.some((c) => c.blocks.s
     gap: var(--s-2);
     align-content: start;
   }
-  /* Стрелки между колонками */
-  .ms__col:not(:last-child)::after {
+  /* Стрелки только у схем-процессов (модель, аудит) */
+  .ms__map--flow .ms__col:not(:last-child)::after {
     content: '↓';
     display: block;
     text-align: center;
@@ -148,10 +165,10 @@ const usedRoles = roles.filter((r) => modelScheme.columns.some((c) => c.blocks.s
     margin-top: var(--s-1);
   }
   @media (min-width: 1040px) {
-    .ms__col:not(:last-child)::after {
+    .ms__map--flow .ms__col:not(:last-child)::after {
       content: '→';
       position: absolute;
-      right: calc(-1 * var(--s-6) / 2 - 6px);
+      right: calc(-1 * var(--s-5) / 2 - 6px);
       top: 50%;
       margin: 0;
     }
