@@ -23,7 +23,11 @@ const hero = heroes.a;
       <div class="container hero__grid">
         <div class="hero__text">
           <p class="eyebrow hero__eyebrow">{hero.eyebrow}</p>
-          <h1 id="hero-title" class="hero__title">{t(hero.title)}</h1>
+          <h1 id="hero-title" class="hero__title">
+            <span class="hero__titleMain">{hero.titleMain}</span>
+            <span class="hero__titleSub">{t(hero.titleSub)}</span>
+          </h1>
+          <p class="hero__lead">{t(hero.lead)}</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href={cta.href}>{cta.label}</a>
           </div>
@@ -106,9 +110,9 @@ const hero = heroes.a;
     gap: var(--s-7);
     align-items: start;
   }
-  @media (min-width: 1040px) {
+  @media (min-width: 1200px) {
     .hero__grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) 500px;
       gap: var(--s-8);
     }
   }
@@ -120,10 +124,31 @@ const hero = heroes.a;
     padding-top: var(--s-5);
   }
   .hero__title {
-    font-size: var(--fs-3xl);
+    display: grid;
+    gap: 0.12em;
+    font-size: clamp(2.25rem, 1.3rem + 2.6vw, 3.4rem);
     line-height: var(--lh-tight);
     letter-spacing: -0.025em;
-    max-width: 15ch;
+  }
+  .hero__titleMain {
+    display: block;
+  }
+  @media (min-width: 640px) {
+    .hero__titleMain {
+      white-space: nowrap;
+    }
+  }
+  .hero__titleSub {
+    display: block;
+    font-size: 0.66em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--c-accent);
+  }
+  .hero__lead {
+    font-size: var(--fs-lg);
+    color: var(--c-ink-2);
+    max-width: 40ch;
   }
   .hero__actions {
     display: flex;
@@ -152,7 +177,7 @@ const hero = heroes.a;
   }
   .index a {
     display: grid;
-    grid-template-columns: 32px 1fr;
+    grid-template-columns: 32px minmax(0, 1fr);
     gap: 2px var(--s-3);
     padding: var(--s-3) var(--s-2);
     border-top: 1px solid var(--c-line);
