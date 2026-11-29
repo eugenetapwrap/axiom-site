@@ -235,7 +235,7 @@ export const request = {
   taskLabel: 'Задача',
   tasks: [
     { value: 'control', label: 'Управленческий учёт' },
-    { value: 'docs', label: 'Разобрать архив документов' },
+    { value: 'docs', label: 'Финансовый разбор по документам' },
     { value: 'model', label: 'Разработка финансовой модели' },
     { value: 'audit', label: 'Аудит финансовой модели' },
     { value: 'tasks', label: 'Другая задача' },

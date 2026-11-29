@@ -1,6 +1,7 @@
 ---
 // Форма заявки. Отправка пока не подключена (решение Евгения 26.11.2026: «решим позже»),
 // поэтому после проверки полей форма показывает честное сообщение о демо-режиме.
+// Способ связи выбирается отдельно: от него зависят подпись поля, подсказка, клавиатура и проверка.
 interface Option {
   value: string;
   label: string;
@@ -13,6 +14,14 @@ interface Props {
   demoNote: string;
 }
 const { taskLabel, tasks, submit, privacy, demoNote } = Astro.props;
+
+const methods = [
+  { value: 'email', label: 'Почта' },
+  { value: 'whatsapp', label: 'WhatsApp' },
+  { value: 'telegram', label: 'Telegram' },
+  { value: 'call', label: 'Звонок' },
+];
+const defaultMethod = 'whatsapp';
 ---
 
 <form class="form" id="lead-form" novalidate>
@@ -22,13 +31,35 @@ const { taskLabel, tasks, submit, privacy, demoNote } = Astro.props;
     <p class="err" id="f-name-err" hidden>Напишите имя</p>
   </div>
 
-  <div class="field">
-    <label for="f-contact">Telegram, WhatsApp или e-mail</label>
-    <input id="f-contact" name="contact" type="text" autocomplete="email" required aria-describedby="f-contact-hint" />
-    <p class="hint" id="f-contact-hint">Ответим туда, где вам удобнее</p>
-    <p class="err" id="f-contact-err" hidden>Оставьте контакт, чтобы мы могли ответить</p>
-  </div>
+  <fieldset class="field">
+    <legend>Как с вами связаться</legend>
+    <div class="methods">
+      {
+        methods.map((m) => (
+          <label class="method">
+            <input type="radio" name="method" value={m.value} checked={m.value === defaultMethod} />
+            <span>{m.label}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
 
+  <div class="field">
+    <label for="f-contact" id="f-contact-label">Номер WhatsApp</label>
+    <input
+      id="f-contact"
+      name="contact"
+      type="tel"
+      inputmode="tel"
+      autocomplete="tel"
+      placeholder="+62 812 3456 7890"
+      required
+      aria-describedby="f-contact-hint"
+    />
+    <p class="hint" id="f-contact-hint">С кодом страны</p>
+    <p class="err" id="f-contact-err" hidden></p>
+  </div>
 
   <div class="field">
     <label for="f-task">{taskLabel}</label>
@@ -52,30 +83,94 @@ const { taskLabel, tasks, submit, privacy, demoNote } = Astro.props;
 </form>
 
 <script>
+  type Method = 'email' | 'whatsapp' | 'telegram' | 'call';
+  const digits = (v: string) => v.replace(/[\s\-().]/g, '');
+  const isPhone = (v: string) => /^\+?\d{8,15}$/.test(digits(v));
+  const CONFIG: Record<Method, {
+    label: string; type: string; inputmode: string; autocomplete: string;
+    placeholder: string; hint: string; error: string; valid: (v: string) => boolean;
+  }> = {
+    email: {
+      label: 'E-mail', type: 'email', inputmode: 'email', autocomplete: 'email',
+      placeholder: 'name@company.com', hint: 'Ответим письмом',
+      error: 'Проверьте адрес: например, name@company.com',
+      valid: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),
+    },
+    whatsapp: {
+      label: 'Номер WhatsApp', type: 'tel', inputmode: 'tel', autocomplete: 'tel',
+      placeholder: '+62 812 3456 7890', hint: 'С кодом страны',
+      error: 'Укажите номер с кодом страны, например +62 812 3456 7890',
+      valid: isPhone,
+    },
+    telegram: {
+      label: 'Ник или номер в Telegram', type: 'text', inputmode: 'text', autocomplete: 'off',
+      placeholder: '@username', hint: 'Ник начинается с @, номер — с кода страны',
+      error: 'Укажите ник, например @username, или номер с кодом страны',
+      valid: (v) => /^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v) || /^(https?:\/\/)?t\.me\/[A-Za-z][A-Za-z0-9_]{4,31}\/?$/.test(v) || isPhone(v),
+    },
+    call: {
+      label: 'Телефон', type: 'tel', inputmode: 'tel', autocomplete: 'tel',
+      placeholder: '+62 812 3456 7890', hint: 'С кодом страны',
+      error: 'Укажите номер с кодом страны, например +62 812 3456 7890',
+      valid: isPhone,
+    },
+  };
+
   const form = document.getElementById('lead-form') as HTMLFormElement | null;
   if (form) {
+    const contact = document.getElementById('f-contact') as HTMLInputElement;
+    const label = document.getElementById('f-contact-label') as HTMLElement;
+    const hint = document.getElementById('f-contact-hint') as HTMLElement;
+    const cErr = document.getElementById('f-contact-err') as HTMLElement;
+    const values: Partial<Record<Method, string>> = {};
+    let method: Method = ((form.querySelector('input[name="method"]:checked') as HTMLInputElement)?.value as Method) || 'whatsapp';
+
+    const setError = (input: HTMLInputElement, err: HTMLElement, msg: string, base: string | null) => {
+      const bad = !!msg;
+      input.setAttribute('aria-invalid', String(bad));
+      err.textContent = msg;
+      err.hidden = !bad;
+      const ids = [bad ? err.id : '', base || ''].filter(Boolean).join(' ');
+      if (ids) input.setAttribute('aria-describedby', ids);
+      else input.removeAttribute('aria-describedby');
+    };
+    const contactError = () => {
+      const v = contact.value.trim();
+      if (!v) return 'Оставьте контакт, чтобы мы могли ответить';
+      return CONFIG[method].valid(v) ? '' : CONFIG[method].error;
+    };
+    const apply = (m: Method) => {
+      values[method] = contact.value;
+      method = m;
+      const c = CONFIG[m];
+      label.textContent = c.label;
+      contact.type = c.type;
+      contact.setAttribute('inputmode', c.inputmode);
+      contact.setAttribute('autocomplete', c.autocomplete);
+      contact.placeholder = c.placeholder;
+      hint.textContent = c.hint;
+      contact.value = values[m] ?? '';
+      setError(contact, cErr, '', 'f-contact-hint');
+    };
+
+    form.querySelectorAll<HTMLInputElement>('input[name="method"]').forEach((r) =>
+      r.addEventListener('change', () => { if (r.checked) { apply(r.value as Method); contact.focus(); } }),
+    );
+    // после первой ошибки подсказываем по ходу ввода
+    contact.addEventListener('input', () => {
+      if (contact.getAttribute('aria-invalid') === 'true') setError(contact, cErr, contactError(), 'f-contact-hint');
+    });
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      let ok = true;
-      for (const id of ['f-name', 'f-contact']) {
-        const input = document.getElementById(id) as HTMLInputElement;
-        const err = document.getElementById(`${id}-err`) as HTMLElement;
-        const bad = !input.value.trim();
-        input.setAttribute('aria-invalid', String(bad));
-        if (bad) {
-          input.setAttribute('aria-describedby', id === 'f-contact' ? 'f-contact-err f-contact-hint' : `${id}-err`);
-        } else if (id === 'f-contact') {
-          input.setAttribute('aria-describedby', 'f-contact-hint');
-        } else {
-          input.removeAttribute('aria-describedby');
-        }
-        err.hidden = !bad;
-        if (bad && ok) {
-          input.focus();
-          ok = false;
-        }
-      }
-      if (!ok) return;
+      const name = document.getElementById('f-name') as HTMLInputElement;
+      const nErr = document.getElementById('f-name-err') as HTMLElement;
+      const nameMsg = name.value.trim() ? '' : 'Напишите имя';
+      setError(name, nErr, nameMsg, null);
+      const cMsg = contactError();
+      setError(contact, cErr, cMsg, 'f-contact-hint');
+      if (nameMsg) { name.focus(); return; }
+      if (cMsg) { contact.focus(); return; }
       const done = form.querySelector('.form__done') as HTMLElement;
       done.hidden = false;
       done.setAttribute('tabindex', '-1');
@@ -97,15 +192,22 @@ const { taskLabel, tasks, submit, privacy, demoNote } = Astro.props;
     border: 0;
     min-width: 0;
   }
-  label {
+  label,
+  legend {
     font-size: var(--fs-sm);
     font-weight: 600;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: var(--s-2);
   }
   .opt {
     font-weight: 400;
     color: var(--c-muted);
   }
   input[type='text'],
+  input[type='tel'],
+  input[type='email'],
   select,
   textarea {
     width: 100%;
@@ -118,6 +220,21 @@ const { taskLabel, tasks, submit, privacy, demoNote } = Astro.props;
     font: inherit;
     font-size: var(--fs-md);
   }
+  input::placeholder,
+  textarea::placeholder {
+    color: #8b9097;
+  }
+  /* Своя стрелка у списка: с отступом от края, одинаковая во всех браузерах */
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 48px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23434b54' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    background-size: 12px 8px;
+    cursor: pointer;
+  }
   textarea {
     resize: vertical;
     min-height: 112px;
@@ -129,6 +246,54 @@ const { taskLabel, tasks, submit, privacy, demoNote } = Astro.props;
   }
   input[aria-invalid='true'] {
     border-color: var(--c-neg);
+  }
+  /* Способ связи — четыре кнопки-переключателя */
+  .methods {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-2);
+  }
+  @media (max-width: 479px) {
+    .methods {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .method {
+    position: relative;
+    font-weight: 500;
+  }
+  .method input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .method span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 var(--s-2);
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--r-md);
+    background: #fff;
+    color: var(--c-ink);
+    font-size: var(--fs-sm);
+    text-align: center;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+  .method:hover span {
+    border-color: var(--c-ink-2);
+  }
+  .method input:checked + span {
+    border-color: var(--c-accent);
+    background: var(--c-accent-soft);
+    color: var(--c-accent-ink);
+    font-weight: 600;
+  }
+  .method input:focus-visible + span {
+    box-shadow: var(--focus);
   }
   .hint {
     font-size: var(--fs-xs);
