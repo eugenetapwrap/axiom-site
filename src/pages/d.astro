@@ -29,7 +29,7 @@ const hero = heroes.a;
           </h1>
           <p class="hero__lead">{t(hero.lead)}</p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href={cta.href}>{cta.label}</a>
+            <a class="btn btn--primary" href={cta.href}>{hero.cta ?? cta.label}</a>
           </div>
             <dl class="facts">
               {

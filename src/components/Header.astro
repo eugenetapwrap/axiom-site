@@ -35,7 +35,7 @@ const { nav, cta, brand } = Astro.props;
     display: flex;
     align-items: center;
     gap: var(--s-5);
-    min-height: 64px;
+    min-height: 72px;
   }
   .logo {
     display: inline-flex;
@@ -72,12 +72,13 @@ const { nav, cta, brand } = Astro.props;
   .nav a {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 var(--s-3);
     border-radius: var(--r-md);
-    color: var(--c-ink-2);
+    color: var(--c-ink);
     text-decoration: none;
-    font-size: var(--fs-sm);
+    font-size: var(--fs-md);
+    font-weight: 500;
   }
   .nav a:hover {
     color: var(--c-ink);
