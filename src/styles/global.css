@@ -185,6 +185,7 @@ svg {
 }
 
 .section--soft {
+  --section-bg: var(--c-bg-soft);
   background: var(--c-bg-soft);
 }
 

@@ -14,16 +14,18 @@ const cols = data.columns.length;
 const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому полезно', ...data.labels };
 ---
 
-<div class="ms" id={id} data-scheme style={`--cols:${cols}`}>
-  <div class:list={['ms__map', { 'ms__map--flow': data.flow }]} role="group" aria-label={label}>
+<div class="ms" id={id} data-scheme style={`--cols:${cols};--sc:${data.color ?? 'var(--c-accent)'}`}>
+  <div class="ms__map" role="group" aria-label={label}>
+    <span class="ms__rail" aria-hidden="true"></span>
     {
       data.columns.map((col, ci) => (
         <div class="ms__col">
-          <p class="ms__colTitle">
-            <span class="mono">{String.fromCharCode(65 + ci)}</span> {col.title}
+          <p class="ms__head">
+            <span class="ms__dot" aria-hidden="true">{String.fromCharCode(65 + ci)}</span>
+            <span class="ms__colTitle">{col.title}</span>
           </p>
           <div class="ms__blocks">
-            {col.blocks.map((b) => (
+            {col.blocks.map((b, bi) => (
               <button
                 type="button"
                 class="ms__block"
@@ -31,6 +33,7 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
                 aria-pressed={b.id === data.defaultId ? 'true' : 'false'}
                 aria-controls={`${id}-${b.id}`}
               >
+                <span class="ms__code mono" aria-hidden="true">{String.fromCharCode(65 + ci)}{bi + 1}</span>
                 <span class="ms__blockTitle">{b.title}</span>
                 <span class="ms__blockShort">{t(b.short)}</span>
               </button>
@@ -106,6 +109,7 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
   }
 
   .ms__map {
+    position: relative;
     display: grid;
     gap: var(--s-5);
   }
@@ -115,39 +119,59 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
       gap: var(--s-5);
     }
   }
+  /* Линия этапов: от первого кружка до последнего */
+  .ms__rail {
+    display: none;
+  }
+  @media (min-width: 1040px) {
+    .ms__rail {
+      display: block;
+      position: absolute;
+      left: 13px;
+      right: calc((100% - (var(--cols) - 1) * var(--s-5)) / var(--cols) - 13px);
+      top: 12px;
+      height: 2px;
+      background: var(--c-line-strong);
+    }
+  }
   .ms__col {
     position: relative;
     display: grid;
     gap: var(--s-2);
     align-content: start;
   }
-  /* Стрелки только у схем-процессов (модель, аудит) */
-  .ms__map--flow .ms__col:not(:last-child)::after {
-    content: '↓';
-    display: block;
-    text-align: center;
-    color: var(--c-muted);
-    font-family: var(--f-mono);
-    margin-top: var(--s-1);
+  .ms__head {
+    display: flex;
+    align-items: center;
+    min-height: 26px;
+    margin-bottom: var(--s-2);
   }
-  @media (min-width: 1040px) {
-    .ms__map--flow .ms__col:not(:last-child)::after {
-      content: '→';
-      position: absolute;
-      right: calc(-1 * var(--s-5) / 2 - 6px);
-      top: 50%;
-      margin: 0;
-    }
+  .ms__dot {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--c-ink);
+    color: #fff;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 0 0 4px var(--section-bg, var(--c-bg));
   }
   .ms__colTitle {
+    position: relative;
+    z-index: 1;
+    padding: 0 10px 0 8px;
+    background: var(--section-bg, var(--c-bg));
     font-size: var(--fs-xs);
     font-weight: 600;
     color: var(--c-ink-2);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-  }
-  .ms__colTitle .mono {
-    color: var(--c-muted);
   }
   .ms__blocks {
     display: grid;
@@ -159,12 +183,13 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
     }
   }
   .ms__block {
+    position: relative;
     display: grid;
     gap: 2px;
     width: 100%;
-    padding: 10px 12px 10px 14px;
+    padding: 10px 34px 10px 14px;
     border: 1px solid var(--c-line);
-    border-left: 3px solid var(--c-accent);
+    border-left: 3px solid var(--sc);
     border-radius: var(--r-md);
     background: var(--c-surface);
     color: var(--c-ink);
@@ -175,12 +200,23 @@ const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому п�
   }
   .ms__block:hover {
     border-color: var(--c-ink-2);
-    border-left-color: var(--c-accent);
+    border-left-color: var(--sc);
   }
   .ms__block[aria-pressed='true'] {
     border-color: var(--c-ink);
-    border-left-color: var(--c-accent);
-    background: var(--c-accent-soft);
+    border-left-color: var(--sc);
+    background: color-mix(in srgb, var(--sc) 11%, #fff);
+  }
+  .ms__code {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--c-muted);
+  }
+  .ms__block[aria-pressed='true'] .ms__code {
+    color: var(--sc);
   }
   .ms__blockTitle {
     font-weight: 600;

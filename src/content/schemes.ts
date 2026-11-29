@@ -16,8 +16,10 @@ export type Column = { title: string; blocks: Block[] };
 export type SchemeData = {
   columns: Column[];
   defaultId: string;
-  // flow — схема-процесс: между колонками стрелки.
+  // flow — схема-процесс (данные идут слева направо).
   flow?: boolean;
+  // Цвет полоски слева у блоков: у каждой услуги свой.
+  color?: string;
   labels?: { inside?: string; why?: string; who?: string };
 };
 
@@ -25,6 +27,7 @@ export type SchemeData = {
 export const modelScheme: SchemeData = {
   defaultId: 'cashflow',
   flow: true,
+  color: '#0e5446',
   columns: [
     {
       title: 'Исходные данные',
@@ -154,6 +157,7 @@ export const modelScheme: SchemeData = {
 export const auditScheme: SchemeData = {
   defaultId: 'register',
   flow: true,
+  color: '#2f5d9e',
   columns: [
     {
       title: 'Подготовка',
@@ -255,6 +259,7 @@ export const auditScheme: SchemeData = {
 export const accountingScheme: SchemeData = {
   defaultId: 'cost',
   flow: true,
+  color: '#6b4c9a',
   labels: { inside: 'Что вы получаете', why: 'На какой вопрос отвечает', who: 'Кому полезно' },
   columns: [
     {
