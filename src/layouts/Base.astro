@@ -6,16 +6,15 @@ interface Props {
   description: string;
   lang?: string;
   skipLabel?: string;
-  theme?: 'cool' | 'warm' | 'paper';
   noindex?: boolean;
 }
 
-const { title, description, lang = 'ru', skipLabel = 'Перейти к содержанию', theme = 'cool', noindex = false } = Astro.props;
+const { title, description, lang = 'ru', skipLabel = 'Перейти к содержанию', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang={lang} class={theme === 'cool' ? undefined : `theme-${theme}`}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

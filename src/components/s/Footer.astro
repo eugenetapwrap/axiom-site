@@ -1,7 +1,7 @@
 ---
 // Подвал: о компании, все услуги, разделы страницы, контакты и юридическая строка.
 import { t } from '../../lib/typo';
-import { brand, footer, services, nota, request, cta, heroes } from '../../content/site';
+import { brand, footer, services, nota, request, cta, hero } from '../../content/site';
 import NotaLogo from './NotaLogo.astro';
 
 const year = new Date().getFullYear();
@@ -23,7 +23,7 @@ const sections = [
           <span>{brand}</span>
         </a>
         <p class="footer__note">{t(footer.note)}</p>
-        <p class="footer__geo">{heroes.a.eyebrow}</p>
+        <p class="footer__geo">{hero.eyebrow}</p>
       </div>
 
       <nav class="footer__col" aria-label="Услуги">

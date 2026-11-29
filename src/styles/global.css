@@ -2,19 +2,19 @@
 
 :root {
   /* Нейтральная шкала */
-  --c-bg: #ffffff;          /* фон страницы */
-  --c-bg-soft: #f4f5f2;     /* фон чередующихся секций */
+  --c-bg: #f7f5ef;          /* фон страницы */
+  --c-bg-soft: #eeebe3;     /* фон чередующихся секций */
   --c-surface: #ffffff;     /* карточки и макеты */
-  --c-ink: #10161d;         /* основной текст, главная кнопка */
-  --c-ink-2: #39424c;       /* второстепенный текст */
-  --c-muted: #626b75;       /* подписи, мелкий текст (4,9:1 на белом) */
-  --c-line: #dfe3e7;        /* линии и границы */
-  --c-line-strong: #c4cad1; /* границы полей ввода */
+  --c-ink: #15191e;         /* основной текст, главная кнопка */
+  --c-ink-2: #434b54;       /* второстепенный текст */
+  --c-muted: #5c636b;       /* подписи, мелкий текст (4,9:1 на белом) */
+  --c-line: #ddd8cc;        /* линии и границы */
+  --c-line-strong: #c6c0b2; /* границы полей ввода */
 
   /* Акцент: ссылки, выделения в макетах, фокус */
-  --c-accent: #1f4fd8;
-  --c-accent-ink: #163ba6;  /* ховер ссылок */
-  --c-accent-soft: #e9eefc; /* фон выделенных строк */
+  --c-accent: #0e5446;
+  --c-accent-ink: #0a3f35;  /* ховер ссылок */
+  --c-accent-soft: #e3eeea; /* фон выделенных строк */
 
   /* Смысловые цвета в макетах */
   --c-pos: #13784a;
@@ -62,7 +62,7 @@
   --r-lg: 12px;
   --shadow-1: 0 1px 2px rgba(16, 22, 29, 0.06), 0 4px 16px rgba(16, 22, 29, 0.06);
 
-  --focus: 0 0 0 3px #ffffff, 0 0 0 5px var(--c-accent);
+  --focus: 0 0 0 3px var(--c-bg), 0 0 0 5px var(--c-accent);
 }
 
 *,
@@ -239,12 +239,12 @@ svg {
 }
 
 .btn--primary {
-  background: var(--c-ink);
+  background: var(--c-accent);
   color: #fff;
 }
 
 .btn--primary:hover {
-  background: #26303b;
+  background: var(--c-accent-ink);
   color: #fff;
 }
 
@@ -287,35 +287,3 @@ svg {
   border-radius: 2px;
 }
 
-/* Тема «тёплая»: тёплый светлый фон и зелёный акцент, без золота. Включается классом на <html>. */
-.theme-warm {
-  --c-bg: #f7f5ef;
-  --c-bg-soft: #eeebe3;
-  --c-surface: #ffffff;
-  --c-ink: #15191e;
-  --c-ink-2: #434b54;
-  --c-muted: #5c636b;
-  --c-line: #ddd8cc;
-  --c-line-strong: #c6c0b2;
-  --c-accent: #0e5446;
-  --c-accent-ink: #0a3f35;
-  --c-accent-soft: #e3eeea;
-  --focus: 0 0 0 3px var(--c-bg), 0 0 0 5px var(--c-accent);
-}
-
-.theme-warm .btn--primary {
-  background: var(--c-accent);
-}
-
-.theme-warm .btn--primary:hover {
-  background: var(--c-accent-ink);
-}
-
-/* Тема «бумага»: белый фон, графит и зелёный акцент. */
-.theme-paper {
-  --c-bg: #ffffff;
-  --c-bg-soft: #f5f6f3;
-  --c-accent: #0e5446;
-  --c-accent-ink: #0a3f35;
-  --c-accent-soft: #e6f0ec;
-}

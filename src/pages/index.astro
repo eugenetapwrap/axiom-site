@@ -1,73 +1,269 @@
 ---
-// Временная страница выбора варианта. После решения Евгения выбранный вариант станет главной.
+// Главная страница Axiom Consulting.
 import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import ServiceSection from '../components/s/ServiceSection.astro';
+import NotaBlock from '../components/s/NotaBlock.astro';
+import ProofBlock from '../components/s/ProofBlock.astro';
+import StartBlock from '../components/s/StartBlock.astro';
+import Footer from '../components/s/Footer.astro';
+import NotaLogo from '../components/s/NotaLogo.astro';
+import Scheme from '../components/schemes/Scheme.astro';
+import { modelScheme, auditScheme, accountingScheme, docsScheme, tasksScheme } from '../content/schemes';
+import { t } from '../lib/typo';
+import { meta, brand, nav, cta, hero, services, nota, sections, facts } from '../content/site';
 
-const variants = [
-  { href: '/d/', name: 'D · Итоговый', text: 'Основа A: тёплый фон и зелёный. Три интерактивные схемы — модель, аудит, учёт. Цифры на первом экране, Nota в своих цветах.' },
-  { href: '/a/', name: 'A · Схемы', text: 'Тёплый фон и зелёный. Каждая услуга со схемой: из чего состоит модель, как проходит аудит, как работает учёт.' },
-  { href: '/b/', name: 'B · Путь', text: 'Шаги на пунктирной линии, как на сайте Nota: модель → аудит → учёт → задачи. Линия проходит через всю страницу.' },
-  { href: '/c/', name: 'C · Коротко', text: 'Минимум текста: услуги строками, две схемы, Nota и заявка.' },
-];
 ---
 
-<Base title="Axiom Consulting — варианты лендинга" description="Три варианта лендинга для выбора" noindex>
-  <main id="main" class="container pick">
-    <p class="eyebrow">Axiom Consulting · раунд 2</p>
-    <h1>Варианты лендинга</h1>
-    <ul>
-      {
-        variants.map((v) => (
-          <li>
-            <a href={v.href}>
-              <span class="pick__name">{v.name}</span>
-              <span class="pick__text">{v.text}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="pick__note">Тексты одинаковые во всех вариантах, отличаются подача и оформление. Факты на подтверждение подсвечиваются, если добавить к адресу #review.</p>
+<Base title={meta.title} description={meta.description}>
+  <Header nav={nav} cta={cta} brand={brand} />
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow hero__eyebrow">{hero.eyebrow}</p>
+          <h1 id="hero-title" class="hero__title">
+            <span class="hero__titleMain">{hero.titleMain}</span>
+            <span class="hero__titleSub">{t(hero.titleSub)}</span>
+          </h1>
+          <p class="hero__lead">{t(hero.lead)}</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href={cta.href}>{hero.cta ?? cta.label}</a>
+          </div>
+            <dl class="facts">
+              {
+                facts.map((f) => (
+                  <div class:list={{ tbd: f.tbd }}>
+                    <dt>{f.value}</dt>
+                    <dd>{t(f.text)}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+        </div>
+        <nav class="index" id="services" aria-label="Услуги">
+          <p class="index__title">Услуги</p>
+          <ul>
+            {
+              services.map((s) => (
+                <li>
+                  <a href={`#${s.id}`}>
+                    <span class="index__num mono">{s.num}</span>
+                    <span class="index__name">{s.name}</span>
+                    <span class="index__line">{t(s.short)}</span>
+                  </a>
+                </li>
+              ))
+            }
+            <li class="index__product">
+              <a href="#nota">
+                <span class="index__num mono">→</span>
+                <span class="index__name index__logo"><NotaLogo height={17} /></span>
+                <span class="index__line">{t(nota.short)}</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+
+    <ServiceSection id="control" schemeTitle={sections.control.title} schemeLead={sections.control.lead} soft>
+      <Scheme id="d-control" data={accountingScheme} label="Что даёт управленческий учёт" />
+    </ServiceSection>
+
+    <ServiceSection id="docs" schemeTitle={sections.docs.title} schemeLead={sections.docs.lead}>
+      <Scheme id="d-docs" data={docsScheme} label="Как мы разбираем архив документов" />
+    </ServiceSection>
+
+    <ServiceSection id="model" schemeTitle={sections.model.title} schemeLead={sections.model.lead} soft>
+      <Scheme id="d-model" data={modelScheme} label="Из чего состоит финансовая модель" />
+    </ServiceSection>
+
+    <ServiceSection id="audit" schemeTitle={sections.audit.title} schemeLead={sections.audit.lead}>
+      <Scheme id="d-audit" data={auditScheme} label="Как мы проверяем финансовую модель" />
+    </ServiceSection>
+
+    <ServiceSection id="tasks" schemeTitle={sections.tasks.title} schemeLead={sections.tasks.lead} soft>
+      <Scheme id="d-tasks" data={tasksScheme} label="Какие разовые задачи решаем" />
+    </ServiceSection>
+
+    <NotaBlock tone="brand" />
+    <ProofBlock />
+    <StartBlock />
   </main>
+  <Footer />
+  <script is:inline>
+    if (location.hash === '#review' || new URLSearchParams(location.search).has('review')) document.documentElement.classList.add('review');
+  </script>
 </Base>
 
 <style>
-  .pick {
+  .hero {
+    padding: clamp(40px, 6vw, 80px) 0 clamp(32px, 4vw, 56px);
+  }
+  .hero__grid {
     display: grid;
+    gap: var(--s-7);
+    align-items: start;
+  }
+  @media (min-width: 1200px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr) 500px;
+      gap: var(--s-8);
+      align-items: stretch;
+    }
+  }
+  .hero__text {
+    display: flex;
+    flex-direction: column;
     gap: var(--s-5);
-    padding-top: var(--s-8);
-    padding-bottom: var(--s-8);
-    max-width: 760px;
   }
-  h1 {
-    font-size: var(--fs-2xl);
+  .hero__eyebrow {
+    padding-top: var(--s-5);
   }
-  ul {
-    list-style: none;
+  .hero__title {
     display: grid;
+    gap: 0.12em;
+    font-size: clamp(2.25rem, 1.3rem + 2.6vw, 3.4rem);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.025em;
+  }
+  .hero__titleMain {
+    display: block;
+  }
+  @media (min-width: 640px) {
+    .hero__titleMain {
+      white-space: nowrap;
+    }
+  }
+  .hero__titleSub {
+    display: block;
+    font-size: 0.66em;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--c-accent);
+  }
+  .hero__lead {
+    font-size: var(--fs-lg);
+    color: var(--c-ink-2);
+    max-width: 40ch;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--s-3);
+    margin-top: var(--s-2);
   }
-  a {
-    display: grid;
-    gap: var(--s-1);
+
+  /* Оглавление услуг */
+  .index {
     padding: var(--s-5);
+    background: var(--c-surface);
     border: 1px solid var(--c-line);
     border-radius: var(--r-lg);
+  }
+  .index__title {
+    margin-bottom: var(--s-2);
+    font-family: var(--f-mono);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--c-muted);
+  }
+  .index ul {
+    list-style: none;
+  }
+  .index a {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 2px var(--s-3);
+    padding: var(--s-3) var(--s-2);
+    border-top: 1px solid var(--c-line);
+    border-radius: var(--r-sm);
     color: var(--c-ink);
     text-decoration: none;
   }
-  a:hover {
-    border-color: var(--c-ink);
+  .index li:first-child a {
+    border-top: 0;
   }
-  .pick__name {
-    font-weight: 600;
-    font-size: var(--fs-lg);
+  .index a:hover {
+    background: var(--c-accent-soft);
   }
-  .pick__text {
-    color: var(--c-ink-2);
-    font-size: var(--fs-sm);
-  }
-  .pick__note {
+  .index__num {
+    grid-row: span 2;
+    font-size: var(--fs-xs);
     color: var(--c-muted);
-    font-size: var(--fs-sm);
+    padding-top: 3px;
   }
+  .index__name {
+    font-weight: 600;
+  }
+  .index__logo {
+    padding: 3px 0 2px;
+  }
+  .index__line {
+    font-size: var(--fs-sm);
+    color: var(--c-ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .index__product a {
+    margin-top: var(--s-2);
+    border-top: 1px dashed var(--c-line-strong);
+  }
+  .index__product .index__num {
+    color: #c4410f;
+  }
+  .index__product a:hover {
+    background: #fbeee7;
+  }
+
+  /* Факты */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-5);
+    margin: auto 0 0;
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--c-line);
+  }
+  .facts dt {
+    font-family: var(--f-mono);
+    font-size: clamp(1.25rem, 0.9rem + 1.6vw, 2rem);
+    white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--c-ink-2);
+    max-width: 22ch;
+  }
+  @media (max-width: 1199px) {
+    .facts {
+      margin-top: var(--s-4);
+    }
+  }
+  @media (max-width: 559px) {
+    .facts {
+      grid-template-columns: 1fr;
+      gap: var(--s-3);
+    }
+    .facts div {
+      display: flex;
+      align-items: baseline;
+      gap: var(--s-3);
+    }
+    .facts dt {
+      flex: none;
+      min-width: 3.6em;
+    }
+    .facts dd {
+      max-width: none;
+    }
+  }
+
 </style>
