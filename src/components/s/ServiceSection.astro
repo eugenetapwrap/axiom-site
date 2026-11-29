@@ -113,20 +113,20 @@ const s = services.find((x) => x.id === id)!;
     position: relative;
     padding-left: 16px;
   }
+  /* «Когда нужна» — пустой кружок, «Результат» — заполненный зелёный: ситуация → результат */
   .svc__list li::before {
     content: '';
     position: absolute;
-    left: 1px;
-    top: 0.62em;
+    left: 0;
+    top: 0.48em;
     width: 7px;
-    height: 1px;
-    background: var(--c-ink-2);
+    height: 7px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--c-ink-2);
+    border-radius: 50%;
   }
   .svc__list--result li::before {
-    top: 0.5em;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
+    border: 0;
     background: var(--c-accent);
   }
   .svc__scheme {
