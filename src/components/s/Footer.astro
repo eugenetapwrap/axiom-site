@@ -1,33 +1,189 @@
 ---
-import { brand, footer } from '../../content/site';
+// Подвал: о компании, все услуги, разделы страницы, контакты и юридическая строка.
+import { t } from '../../lib/typo';
+import { brand, footer, services, nota, request, cta, heroes } from '../../content/site';
+import NotaLogo from './NotaLogo.astro';
+
 const year = new Date().getFullYear();
+const sections = [
+  { href: '#services', label: 'Все услуги' },
+  { href: '#results', label: 'Результаты' },
+  { href: '#start', label: 'Как начать работу' },
+  { href: '#faq', label: 'Вопросы и ответы' },
+  { href: '#request', label: 'Оставить заявку' },
+];
 ---
 
 <footer class="footer">
-  <div class="container footer__inner">
-    <p><strong>{brand}</strong> · {footer.note}</p>
-    <p class="footer__legal">© {year} {footer.legal}</p>
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__about">
+        <a class="footer__logo" href="#main" aria-label={`${brand}, наверх`}>
+          <span class="footer__mark" aria-hidden="true">A</span>
+          <span>{brand}</span>
+        </a>
+        <p class="footer__note">{t(footer.note)}</p>
+        <p class="footer__geo">{heroes.a.eyebrow}</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Услуги">
+        <p class="footer__title">Услуги</p>
+        <ul>
+          {services.map((s) => <li><a href={`#${s.id}`}>{s.name}</a></li>)}
+          <li class="footer__nota">
+            <a href={nota.link.href} target="_blank" rel="noopener" aria-label="Nota — открыть сайт продукта">
+              <NotaLogo height={14} color="#ffffff" />
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Разделы">
+        <p class="footer__title">Разделы</p>
+        <ul>
+          {sections.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__title">Контакты</p>
+        <ul>
+          {
+            request.contacts.map((c) => (
+              <li class:list={{ tbd: c.tbd }}>
+                <span class="footer__label">{c.label}</span>
+                <a href={c.href}>{c.value}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="btn footer__cta" href={cta.href}>{cta.label}</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {year} {footer.legal}</p>
+      <p>{t(footer.disclaimer)}</p>
+      <a href="#main">Наверх ↑</a>
+    </div>
   </div>
 </footer>
 
 <style>
   .footer {
-    padding: var(--s-6) 0;
+    padding: var(--s-8) 0 var(--s-5);
     background: var(--c-ink);
     color: #c9d0d7;
     font-size: var(--fs-sm);
   }
-  .footer__inner {
+  .footer a {
+    color: #e6eaee;
+    text-decoration: none;
+  }
+  .footer a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .footer :focus-visible {
+    box-shadow: 0 0 0 2px var(--c-ink), 0 0 0 4px #fff;
+  }
+  .footer__grid {
+    display: grid;
+    gap: var(--s-6);
+  }
+  @media (min-width: 720px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1040px) {
+    .footer__grid {
+      grid-template-columns: 1.3fr 1.2fr 1fr 1fr;
+      gap: var(--s-7);
+    }
+  }
+  .footer__about {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+  }
+  .footer__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 17px;
+    color: #fff;
+  }
+  .footer__logo:hover {
+    text-decoration: none;
+  }
+  .footer__mark {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--c-ink);
+    font-family: var(--f-mono);
+    font-size: 15px;
+  }
+  .footer__note {
+    max-width: 34ch;
+  }
+  .footer__geo {
+    font-family: var(--f-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #9aa3ad;
+  }
+  .footer__title {
+    margin-bottom: var(--s-3);
+    font-family: var(--f-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #9aa3ad;
+  }
+  .footer__col ul {
+    list-style: none;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .footer__nota a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 2px;
+  }
+  .footer__label {
+    display: block;
+    font-size: var(--fs-xs);
+    color: #9aa3ad;
+  }
+  .footer__cta {
+    margin-top: var(--s-4);
+    min-height: 44px;
+    background: #fff;
+    color: var(--c-ink) !important;
+    font-size: var(--fs-sm);
+  }
+  .footer__cta:hover {
+    background: #e9ecef;
+    text-decoration: none !important;
+  }
+  .footer__bottom {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--s-3);
-  }
-  .footer strong {
-    color: #fff;
-    font-weight: 600;
-  }
-  .footer__legal {
+    gap: var(--s-2) var(--s-5);
+    margin-top: var(--s-8);
+    padding-top: var(--s-4);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
     color: #9aa3ad;
+    font-size: var(--fs-xs);
   }
 </style>
