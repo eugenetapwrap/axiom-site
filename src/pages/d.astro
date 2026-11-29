@@ -31,6 +31,16 @@ const hero = heroes.a;
           <div class="hero__actions">
             <a class="btn btn--primary" href={cta.href}>{cta.label}</a>
           </div>
+            <dl class="facts">
+              {
+                facts.map((f) => (
+                  <div class:list={{ tbd: f.tbd }}>
+                    <dt>{f.value}</dt>
+                    <dd>{t(f.text)}</dd>
+                  </div>
+                ))
+              }
+            </dl>
         </div>
         <nav class="index" id="services" aria-label="Услуги">
           <p class="index__title">Услуги</p>
@@ -55,18 +65,6 @@ const hero = heroes.a;
             </li>
           </ul>
         </nav>
-      </div>
-      <div class="container">
-        <dl class="facts">
-          {
-            facts.map((f) => (
-              <div class:list={{ tbd: f.tbd }}>
-                <dt>{f.value}</dt>
-                <dd>{t(f.text)}</dd>
-              </div>
-            ))
-          }
-        </dl>
       </div>
     </section>
 
@@ -114,10 +112,12 @@ const hero = heroes.a;
     .hero__grid {
       grid-template-columns: minmax(0, 1fr) 500px;
       gap: var(--s-8);
+      align-items: stretch;
     }
   }
   .hero__text {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--s-5);
   }
   .hero__eyebrow {
@@ -224,20 +224,16 @@ const hero = heroes.a;
   /* Факты */
   .facts {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--s-5);
-    margin: var(--s-7) 0 0;
+    margin: auto 0 0;
     padding-top: var(--s-5);
     border-top: 1px solid var(--c-line);
   }
-  @media (min-width: 860px) {
-    .facts {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
   .facts dt {
     font-family: var(--f-mono);
-    font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);
+    font-size: clamp(1.25rem, 0.9rem + 1.6vw, 2rem);
+    white-space: nowrap;
     font-weight: 600;
     letter-spacing: -0.02em;
   }
@@ -245,6 +241,12 @@ const hero = heroes.a;
     margin: 0;
     font-size: var(--fs-sm);
     color: var(--c-ink-2);
+    max-width: 22ch;
+  }
+  @media (max-width: 1199px) {
+    .facts {
+      margin-top: var(--s-4);
+    }
   }
 
 </style>
