@@ -248,5 +248,23 @@ const hero = heroes.a;
       margin-top: var(--s-4);
     }
   }
+  @media (max-width: 559px) {
+    .facts {
+      grid-template-columns: 1fr;
+      gap: var(--s-3);
+    }
+    .facts div {
+      display: flex;
+      align-items: baseline;
+      gap: var(--s-3);
+    }
+    .facts dt {
+      flex: none;
+      min-width: 3.6em;
+    }
+    .facts dd {
+      max-width: none;
+    }
+  }
 
 </style>
