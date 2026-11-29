@@ -25,28 +25,34 @@ const defaultMethod = 'whatsapp';
 ---
 
 <form class="form" id="lead-form" novalidate>
-  <div class="field">
+  <div class="field f-name">
     <label for="f-name">Как к вам обращаться</label>
     <input id="f-name" name="name" type="text" autocomplete="name" required />
     <p class="err" id="f-name-err" hidden>Напишите имя</p>
   </div>
 
-  <fieldset class="field">
-    <legend>Как с вами связаться</legend>
-    <div class="methods">
-      {
-        methods.map((m) => (
-          <label class="method">
-            <input type="radio" name="method" value={m.value} checked={m.value === defaultMethod} />
-            <span>{m.label}</span>
-          </label>
-        ))
-      }
-    </div>
-  </fieldset>
+  <div class="field f-task">
+    <label for="f-task">{taskLabel}</label>
+    <select id="f-task" name="task">
+      {tasks.map((t) => <option value={t.value}>{t.label}</option>)}
+    </select>
+  </div>
 
-  <div class="field">
-    <label for="f-contact" id="f-contact-label">Номер WhatsApp</label>
+  <div class="field f-contact">
+    <div class="method-row">
+      <span class="lbl" id="f-method-label">Как связаться</span>
+      <div class="seg" role="radiogroup" aria-labelledby="f-method-label">
+        {
+          methods.map((m) => (
+            <label class="seg__item">
+              <input type="radio" name="method" value={m.value} checked={m.value === defaultMethod} />
+              <span>{m.label}</span>
+            </label>
+          ))
+        }
+      </div>
+    </div>
+    <label for="f-contact" id="f-contact-label" class="sr-only">Номер WhatsApp</label>
     <input
       id="f-contact"
       name="contact"
@@ -61,20 +67,15 @@ const defaultMethod = 'whatsapp';
     <p class="err" id="f-contact-err" hidden></p>
   </div>
 
-  <div class="field">
-    <label for="f-task">{taskLabel}</label>
-    <select id="f-task" name="task">
-      {tasks.map((t) => <option value={t.value}>{t.label}</option>)}
-    </select>
-  </div>
-
-  <div class="field">
+  <div class="field f-about">
     <label for="f-about">Коротко о проекте <span class="opt">(необязательно)</span></label>
-    <textarea id="f-about" name="about" rows="4" placeholder="Страна, тип объекта, стадия, что беспокоит"></textarea>
+    <textarea id="f-about" name="about" rows="3" placeholder="Страна, тип объекта, стадия, что беспокоит"></textarea>
   </div>
 
-  <button class="btn btn--primary form__submit" type="submit">{submit}</button>
-  <p class="form__privacy">{privacy}</p>
+  <div class="form__foot">
+    <button class="btn btn--primary form__submit" type="submit">{submit}</button>
+    <p class="form__privacy">{privacy}</p>
+  </div>
 
   <div class="form__done" role="status" aria-live="polite" hidden>
     <p class="form__done-title">Заявка заполнена</p>
@@ -130,6 +131,7 @@ const defaultMethod = 'whatsapp';
       input.setAttribute('aria-invalid', String(bad));
       err.textContent = msg;
       err.hidden = !bad;
+      if (input.id === 'f-contact') hint.hidden = bad;
       const ids = [bad ? err.id : '', base || ''].filter(Boolean).join(' ');
       if (ids) input.setAttribute('aria-describedby', ids);
       else input.removeAttribute('aria-describedby');
@@ -180,26 +182,32 @@ const defaultMethod = 'whatsapp';
 </script>
 
 <style>
+  /* Компактная форма: две колонки (имя и задача), способ связи — переключатель в строке с подписью. */
   .form {
     display: grid;
-    gap: var(--s-5);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px 16px;
+  }
+  .f-contact,
+  .f-about,
+  .form__foot,
+  .form__done {
+    grid-column: 1 / -1;
+  }
+  @container form (max-width: 520px) {
+    .form {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .field {
     display: grid;
-    gap: var(--s-2);
-    margin: 0;
-    padding: 0;
-    border: 0;
+    gap: 6px;
     min-width: 0;
   }
   label,
-  legend {
+  .lbl {
     font-size: var(--fs-sm);
     font-weight: 600;
-  }
-  legend {
-    padding: 0;
-    margin-bottom: var(--s-2);
   }
   .opt {
     font-weight: 400;
@@ -211,33 +219,29 @@ const defaultMethod = 'whatsapp';
   select,
   textarea {
     width: 100%;
-    min-height: 48px;
-    padding: 12px 14px;
-    border: 1px solid var(--c-line-strong);
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--c-line);
     border-radius: var(--r-md);
-    background: #fff;
+    background: var(--c-bg);
     color: var(--c-ink);
     font: inherit;
     font-size: var(--fs-md);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   input::placeholder,
   textarea::placeholder {
     color: #8b9097;
   }
-  /* Своя стрелка у списка: с отступом от края, одинаковая во всех браузерах */
-  select {
-    appearance: none;
-    -webkit-appearance: none;
-    padding-right: 48px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23434b54' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 18px center;
-    background-size: 12px 8px;
-    cursor: pointer;
+  input:hover,
+  select:hover,
+  textarea:hover {
+    border-color: var(--c-line-strong);
   }
-  textarea {
-    resize: vertical;
-    min-height: 112px;
+  input:focus,
+  select:focus,
+  textarea:focus {
+    background: #fff;
   }
   input:focus-visible,
   select:focus-visible,
@@ -246,78 +250,105 @@ const defaultMethod = 'whatsapp';
   }
   input[aria-invalid='true'] {
     border-color: var(--c-neg);
+    background: #fff;
   }
-  /* Способ связи — четыре кнопки-переключателя */
-  .methods {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--s-2);
+  /* Своя стрелка у списка: с отступом от края, одинаковая во всех браузерах */
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23434b54' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 12px 8px;
+    text-overflow: ellipsis;
+    cursor: pointer;
   }
-  @media (max-width: 479px) {
-    .methods {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  textarea {
+    resize: vertical;
+    min-height: 76px;
   }
-  .method {
+  /* Способ связи: подпись и переключатель в одну строку */
+  .method-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+  }
+  .seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 10px;
+    background: var(--c-bg-soft);
+  }
+  .seg__item {
     position: relative;
     font-weight: 500;
   }
-  .method input {
+  .seg__item input {
     position: absolute;
     inset: 0;
     opacity: 0;
     margin: 0;
     cursor: pointer;
   }
-  .method span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 var(--s-2);
-    border: 1px solid var(--c-line-strong);
-    border-radius: var(--r-md);
-    background: #fff;
-    color: var(--c-ink);
+  .seg__item span {
+    display: block;
+    padding: 6px 12px;
+    border-radius: 7px;
     font-size: var(--fs-sm);
-    text-align: center;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    line-height: 1.3;
+    color: var(--c-ink-2);
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   }
-  .method:hover span {
-    border-color: var(--c-ink-2);
+  .seg__item:hover span {
+    color: var(--c-ink);
   }
-  .method input:checked + span {
-    border-color: var(--c-accent);
-    background: var(--c-accent-soft);
+  .seg__item input:checked + span {
+    background: #fff;
     color: var(--c-accent-ink);
     font-weight: 600;
+    box-shadow: 0 1px 2px rgba(16, 22, 29, 0.1);
   }
-  .method input:focus-visible + span {
+  .seg__item input:focus-visible + span {
     box-shadow: var(--focus);
   }
-  .hint {
+  .hint,
+  .err {
     font-size: var(--fs-xs);
+    line-height: 1.4;
+  }
+  .hint {
     color: var(--c-muted);
   }
   .err {
-    font-size: var(--fs-xs);
     color: var(--c-neg);
     font-weight: 500;
   }
+  .form__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-top: 2px;
+  }
   .form__submit {
-    justify-self: start;
-    min-width: 220px;
+    min-height: 46px;
   }
   .form__privacy {
     font-size: var(--fs-xs);
     color: var(--c-muted);
-    max-width: 52ch;
+    max-width: 30ch;
   }
   .form__done {
-    padding: var(--s-4);
+    padding: 12px 14px;
     border-radius: var(--r-md);
     background: var(--c-pos-soft);
     color: #0b4a2d;
+    font-size: var(--fs-sm);
   }
   .form__done:focus {
     outline: none;
@@ -325,6 +356,5 @@ const defaultMethod = 'whatsapp';
   }
   .form__done-title {
     font-weight: 600;
-    margin-bottom: var(--s-1);
   }
 </style>

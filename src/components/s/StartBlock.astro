@@ -154,7 +154,7 @@ const faqCols = [faq.items.slice(0, half), faq.items.slice(half)];
     display: grid;
     grid-template-columns: 28px 1fr;
     gap: var(--s-4);
-    padding-bottom: var(--s-5);
+    padding-bottom: var(--s-4);
   }
   .steps li:not(:last-child)::before {
     content: '';
@@ -203,17 +203,21 @@ const faqCols = [faq.items.slice(0, half), faq.items.slice(half)];
     margin: 0;
   }
   .start__form {
-    padding: clamp(20px, 3vw, 36px);
-    background: var(--c-bg-soft);
+    container: form / inline-size;
+    padding: clamp(20px, 2.4vw, 28px);
+    background: var(--c-surface);
     border: 1px solid var(--c-line);
     border-radius: var(--r-lg);
+    box-shadow: var(--shadow-1);
   }
   .start__formTitle {
     font-size: var(--fs-xl);
     font-weight: 600;
+    line-height: 1.25;
   }
   .start__formLead {
-    margin: var(--s-1) 0 var(--s-5);
+    margin: 2px 0 18px;
     color: var(--c-ink-2);
+    font-size: var(--fs-sm);
   }
 </style>
