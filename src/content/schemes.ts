@@ -27,7 +27,7 @@ export type SchemeData = {
 export const modelScheme: SchemeData = {
   defaultId: 'cashflow',
   flow: true,
-  color: '#0e5446',
+  color: '#1d5d3c',
   columns: [
     {
       title: 'Исходные данные',

@@ -25,6 +25,7 @@ npm run build    # сборка в папку dist/
 - `src/content/site.ts` — тексты страницы. Факты на проверку помечены `tbd: true`.
 - `src/content/schemes.ts` — блоки схем по каждой услуге.
 - `src/pages/index.astro` — главная страница.
+- `src/components/AxiomLogo.astro` — логотип Axiom в SVG.
 - `src/components/s/` — секции страницы: услуга, Nota, результаты, заявка и вопросы, подвал, логотип Nota.
 - `src/components/schemes/Scheme.astro` — интерактивная схема услуги.
 - `src/styles/global.css` — токены: цвета, шрифты, отступы. Описание ролей — в `DESIGN.md`.

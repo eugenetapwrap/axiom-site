@@ -3,6 +3,7 @@
 import { t } from '../../lib/typo';
 import { brand, footer, services, nota, request, cta, hero } from '../../content/site';
 import NotaLogo from './NotaLogo.astro';
+import AxiomLogo from '../AxiomLogo.astro';
 
 const year = new Date().getFullYear();
 const sections = [
@@ -19,8 +20,7 @@ const sections = [
     <div class="footer__grid">
       <div class="footer__about">
         <a class="footer__logo" href="#main" aria-label={`${brand}, наверх`}>
-          <span class="footer__mark" aria-hidden="true">A</span>
-          <span>{brand}</span>
+          <AxiomLogo height={40} color="#ffffff" />
         </a>
         <p class="footer__note">{t(footer.note)}</p>
         <p class="footer__geo">{hero.eyebrow}</p>
@@ -110,25 +110,8 @@ const sections = [
   }
   .footer__logo {
     display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 600;
-    font-size: 17px;
-    color: #fff;
-  }
-  .footer__logo:hover {
-    text-decoration: none;
-  }
-  .footer__mark {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    background: #fff;
-    color: var(--c-ink);
-    font-family: var(--f-mono);
-    font-size: 15px;
+    justify-self: start;
+    margin-bottom: var(--s-2);
   }
   .footer__note {
     max-width: 34ch;

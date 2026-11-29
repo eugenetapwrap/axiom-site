@@ -1,4 +1,6 @@
 ---
+import AxiomLogo from './AxiomLogo.astro';
+
 interface Props {
   nav: { href: string; label: string }[];
   cta: { href: string; label: string; short?: string };
@@ -10,8 +12,7 @@ const { nav, cta, brand } = Astro.props;
 <header class="header">
   <div class="container header__inner">
     <a class="logo" href="/" aria-label={`${brand}, на главную`}>
-      <span class="logo__mark" aria-hidden="true">A</span>
-      <span class="logo__word">{brand}</span>
+      <AxiomLogo height={38} class="logo__img" />
     </a>
     <nav class="nav" aria-label="Разделы">
       <ul>
@@ -40,25 +41,17 @@ const { nav, cta, brand } = Astro.props;
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    color: var(--c-ink);
-    text-decoration: none;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    flex-shrink: 0;
+    padding: 6px 0;
   }
-  .logo__mark {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    background: var(--c-ink);
-    color: #fff;
-    font-family: var(--f-mono);
-    font-size: 15px;
+  .logo :global(.logo__img) {
+    width: auto;
+    height: 32px;
   }
-  .logo__word {
-    font-size: 17px;
+  @media (min-width: 640px) {
+    .logo :global(.logo__img) {
+      height: 38px;
+    }
   }
   .nav {
     margin-left: auto;
@@ -84,7 +77,6 @@ const { nav, cta, brand } = Astro.props;
     color: var(--c-ink);
     background: var(--c-bg-soft);
   }
-  .logo__word,
   .header__cta {
     white-space: nowrap;
   }
