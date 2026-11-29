@@ -365,7 +365,7 @@ export const accountingScheme: SchemeData = {
   ],
 };
 
-// Аудит проекта по документам: от архива документов до итогов разбора.
+// Финансовый разбор проекта по документам: от архива до итогов разбора.
 export const docsScheme: SchemeData = {
   defaultId: 'report',
   flow: true,
