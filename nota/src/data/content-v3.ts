@@ -119,7 +119,7 @@ export const compare = {
   options: compareBase.options.map((o) => o.nota ? {
     ...o,
     whenNote: 'через минуту, без вас',
-    cells: o.cells.map(([m, t]) => [m, t === 'Nota сама' ? 'Без вас' : t === 'Читает сама' ? 'Читает' : t === 'Нет, шлют в Telegram, как раньше' ? 'Нет, шлют в Telegram' : t] as [typeof m, string]),
+    cells: o.cells.map(([m, t]) => [m, t === 'Nota сама' ? 'Nota, автоматически' : t === 'Читает сама' ? 'Читает' : t === 'Нет, шлют в Telegram, как раньше' ? 'Нет, шлют в Telegram' : t] as [typeof m, string]),
   } : o),
 };
 

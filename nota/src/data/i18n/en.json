@@ -7,30 +7,30 @@
   },
   "start": {
     "eyebrow": "Expense tracking in Telegram",
-    "title": "All your team's expenses in one sheet",
-    "underline": "in one sheet",
+    "title": "All your team's expenses in one Google Sheet",
+    "underline": "in one Google Sheet",
     "cta": "Start for free",
     "flow": [
       {
         "mark": "1",
-        "title": "Send documents to the bot directly, as an archive or in a work group",
+        "title": "Send documents to the bot, as a chat archive or in a work group",
         "lines": [
-          "Receipts, invoices, handwritten delivery notes: any document with a date, an amount and a description"
+          "Receipts, invoices, handwritten delivery notes, transfer screenshots: any document with a date and an amount"
         ]
       },
       {
         "mark": "2",
         "title": "Nota checks the math and finds duplicates and errors",
         "lines": [
-          "If something is unreadable, it flags it for review instead of guessing"
+          "If something is hard to read, it flags it for review instead of guessing"
         ]
       },
       {
         "mark": "ok",
         "title": "Done: it's all in your Google Sheet",
         "lines": [
-          "The sheet fills in automatically",
-          "You get duplicate and error alerts right away"
+          "You see where the money goes and who gets it",
+          "Duplicate and error alerts go straight to your Telegram"
         ]
       },
       {
@@ -54,15 +54,15 @@
       "title": "What the report shows",
       "points": [
         "Total spending for the period and the number of payments",
-        "Where the money went and who got it: expense categories, top suppliers, large payments",
+        "Where the money went, who got it and for which project: categories, suppliers, large payments",
         "Possible duplicates and errors in documents: payments worth checking",
-        "How it compares with last week or last month"
+        "A comparison with last week or last month"
       ]
     },
-    "tableTitle": "A Google Sheet that keeps itself up to date"
+    "tableTitle": "A Google Sheet that fills itself in"
   },
   "hero": {
-    "qr": "Or scan with your phone camera"
+    "qr": "Or scan the QR code"
   },
   "nav": [
     {
@@ -79,14 +79,14 @@
     },
     {
       "href": "#data",
-      "label": "Data"
+      "label": "Your data"
     },
     {
       "href": "#faq",
       "label": "FAQ"
     }
   ],
-  "tableLead": "Nota creates a sheet and a folder in your Google Drive and moves everything you've sent into them: the first 30 documents are free, the rest are covered by your plan. From then on, the sheet keeps itself up to date: each new receipt becomes a row, and the analytics tabs recalculate. Nota has access only to this sheet and folder.",
+  "tableLead": "Nota creates a sheet and a folder in your Google Drive and records the documents you've sent: the first 30 are free, the rest are covered by your plan. From then on, the sheet fills itself in: each new document becomes a row, and the analytics tabs recalculate. Nota has access only to this sheet and folder.",
   "analytics": {
     "screens": [
       {
@@ -132,7 +132,7 @@
       {
         "id": "insights",
         "tab": "Insights",
-        "label": "What needs attention",
+        "label": "What needs attention (Insights)",
         "short": "What needs attention",
         "file": "/screens/insights-v2.webp",
         "w": 2385,
@@ -164,12 +164,12 @@
     "insights": "Insights tab: payments several times larger than usual, invoices to pay by due date, duplicates marked “To pay” (test data)"
   },
   "send": {
-    "title": "How to send documents from now on",
+    "title": "How to send documents",
     "items": [
       {
         "icon": "archive",
         "title": "As an archive",
-        "text": "Documents from past months in one file. Is your team on WhatsApp? Export the chat whenever it suits you.",
+        "text": "Documents from past months in one file. Is your team on WhatsApp? Export the chat: your staff don't need to change anything.",
         "tag": "Quick start",
         "tone": "green"
       },
@@ -204,7 +204,7 @@
       {
         "icon": "copy",
         "title": "Finds duplicates",
-        "text": "The same receipt sent by two people or photographed again. Nota flags the duplicate so no invoice gets paid twice.",
+        "text": "One receipt sent by two employees, or photographed again: Nota flags the duplicate so the invoice isn't paid twice.",
         "accent": false
       },
       {
@@ -228,7 +228,7 @@
       {
         "icon": "review",
         "title": "No silent guessing",
-        "text": "When in doubt, it marks the row Review and gives the reason.",
+        "text": "When in doubt, it gives the row the Review status and states the reason.",
         "accent": false
       }
     ]
@@ -249,12 +249,12 @@
         "text": "Purchases, spare parts, fuel, payments to technicians."
       },
       {
-        "title": "Remote owners",
-        "text": "See your expenses even when you're in another country."
+        "title": "Owners abroad",
+        "text": "Every expense with its receipt, without calling your manager or accountant."
       },
       {
         "title": "Accountants",
-        "text": "All your clients' documents in one sheet, broken down by client."
+        "text": "Each client gets their own group and Business Unit in one shared sheet."
       },
       {
         "title": "Any other business",
@@ -369,13 +369,13 @@
         "vol": "500+",
         "groups": "unlimited",
         "docs": "Over 500 documents a month",
-        "who": "Accounting system by Axiom Consulting",
+        "who": "Management accounting by Axiom Consulting",
         "custom": "On request",
         "services": [
           "Setting up management accounting",
           "Choosing and implementing a system: CRM, ERP",
           "Reporting for owners and partners",
-          "Support from the Axiom Consulting team"
+          "Support from Axiom Consulting"
         ],
         "tag": "land10_price_custom",
         "cta": "Let's talk",
@@ -390,7 +390,7 @@
     },
     {
       "q": "What is a group",
-      "a": "Your team's work chat in Telegram. Each group is its own Business Unit (Project)."
+      "a": "A work chat in Telegram. One group is one project (the Business Unit column)."
     },
     {
       "q": "How many documents you need",
@@ -406,7 +406,7 @@
     "rows": [
       [
         "First",
-        "from your archive or at the 30th document"
+        "after your archive or at the 30th document"
       ],
       [
         "Every Monday",
@@ -445,7 +445,7 @@
         "cells": [
           [
             "yes",
-            "Done without you"
+            "Nota, automatically"
           ],
           [
             "yes",
@@ -468,7 +468,7 @@
       {
         "name": "Admin with Excel",
         "when": "On Friday",
-        "whenNote": "when they get around to it",
+        "whenNote": "once a week, by hand",
         "cells": [
           [
             "no",
@@ -508,7 +508,7 @@
           ],
           [
             "mid",
-            "Often fixed by hand"
+            "Needs manual fixing"
           ],
           [
             "yes",
@@ -528,7 +528,7 @@
       {
         "icon": "key",
         "title": "Access to the sheet and folder only",
-        "text": "Nota creates them itself in your Google Drive."
+        "text": "Nota creates the sheet and folder in your Google Drive."
       },
       {
         "icon": "table",
@@ -543,7 +543,7 @@
       {
         "icon": "trash",
         "title": "Delete with one command",
-        "text": "We erase document fingerprints and history, disconnect from Google, and the bot leaves all groups. Only your Telegram username and payment records remain. The sheet, folder and documents stay with you."
+        "text": "We delete fingerprints and history, revoke access to your Google Drive, and the bot leaves all groups. Only your Telegram username and payment records remain. The sheet, folder and documents stay with you."
       }
     ],
     "who": "Nota is built on more than 15 years of Axiom Consulting's experience in financial control for businesses in the CIS and Southeast Asia."
@@ -555,7 +555,7 @@
     },
     {
       "q": "An invoice and a screenshot of its payment: is that two rows?",
-      "a": "If the screenshot confirms payment of an invoice that's already recorded, Nota asks what to do with it: add it as a separate row or skip it. You can save your choice as the default, and the bot won't ask again."
+      "a": "If the screenshot confirms payment of an invoice that's already recorded, Nota asks what to do with it: add it as a separate row or skip it. To avoid counting the expense twice, skip the screenshot and set the invoice to “Paid” in the sheet. You can save your choice, and the bot won't ask again."
     },
     {
       "q": "When will I get the first report?",
@@ -563,7 +563,7 @@
     },
     {
       "q": "What if I don't connect Google?",
-      "a": "Without Google, you get only the archive report. The sheet, duplicate alerts and scheduled reports need Google. The bot keeps everything you've sent for 7 days: connect Google within that time, and the archive and any separate files go into the sheet. If you don't connect it, the data is deleted after 7 days, and you keep the report."
+      "a": "Without Google Drive, you get only the archive report. The sheet, duplicate alerts and scheduled reports work only once it's connected. Files you send are kept for 7 days: connect Google Drive within that time, and everything goes into the sheet. If you don't, we delete the files after 7 days, and you keep the report."
     },
     {
       "q": "What happens after the 30 free documents?",
@@ -571,35 +571,35 @@
     },
     {
       "q": "Does Nota read messages in the group?",
-      "a": "No. The bot processes only messages with files and skips text messages. From those files, it takes only payment documents and discards non-payment ones right away. The bot doesn't post in the group. It only marks each recorded receipt with ✍ and tells you about duplicates in a private chat. The group is optional: you can forward receipts to the bot in a private chat."
+      "a": "No. The bot processes only messages with files, skips text and discards non-payment files right away. The bot doesn't post in the group. It only marks each recorded receipt with ✍ and tells the account owner about duplicates in a private chat. The group is optional: you can forward receipts to the bot directly."
     },
     {
       "q": "My team uses WhatsApp. Will it work?",
-      "a": "Yes. The bot itself runs in Telegram, but you can export a WhatsApp archive right from your phone: chat → “Export chat”, with media. Send the archive to the bot whenever it suits you, or forward receipts one at a time."
+      "a": "Yes. Your staff don't need to install anything. Export the WhatsApp archive from your phone (chat → “Export chat”, with media), then send it to the bot or forward documents one at a time."
     },
     {
       "q": "I'm an accountant with several clients. How should I use it?",
-      "a": "One plan and one sheet for all of them. Create a Telegram group for each client and forward that client's receipts there: Nota records them under the right client in the Business Unit column. You can download the sheet as Excel or CSV."
+      "a": "One plan and one sheet for all of them. Create a Telegram group for each client: Nota records that client's documents in the Business Unit column. You get up to 5 groups on “Start” and up to 10 on “Growth”."
     },
     {
       "q": "What language is the sheet in?",
-      "a": "The sheet is in English. The bot speaks Russian, English and Indonesian, and understands documents in any language. It converts payments in other currencies into yours at the central bank rate on the payment date."
+      "a": "The sheet, its tabs and statuses are in English. The bot speaks Russian, English and Indonesian, and understands documents in any language."
     },
     {
       "q": "How does Nota know what's been paid?",
-      "a": "Nota sets the “Paid” status when the document itself confirms payment, such as a store receipt or a payment slip. You mark “To pay” yourself. Invoices to pay appear on the Insights tab by due date."
+      "a": "Nota sets the “Paid” status when the document itself confirms payment, such as a store receipt or a transfer screenshot. Other documents get no status, and you mark “To pay” yourself. Invoices to pay appear on the Insights tab by due date."
     },
     {
       "q": "Is this accounting software? Will it work for our accountant?",
-      "a": "It's not accounting software. Nota shows where the money goes and who gets it, and flags duplicates and unusual amounts. Taxes and reporting stay with your accountant, who will find a ready-made sheet with links to the originals useful. You can download it as Excel or CSV and import it into Jurnal, Zoho or another system. There's no direct export yet."
+      "a": "It's not accounting software. Nota shows where the money goes and who gets it, and flags duplicates and unusually large amounts. Taxes and reporting stay with your accountant, who will find a ready-made sheet with links to the originals useful. You can download it as Excel or CSV and import it into Jurnal, Zoho or another system."
     },
     {
       "q": "What can't Nota see?",
-      "a": "Cash without a receipt, spending with no document, and advances paid to the foreman. Nota doesn't know market prices, but it flags a payment several times larger than usual on the Insights tab."
+      "a": "Spending with no document: cash without a receipt and advances paid out (to a foreman, for example). Nota doesn't know market prices, but it flags a payment several times larger than usual on the Insights tab."
     }
   ],
   "final": {
-    "title": "Send an archive of your receipts",
+    "title": "Send an archive of your documents",
     "lead": "Export your work chat and send the archive to the bot. In 15 minutes, you'll see where the money went and whether there are duplicates. 30 documents free, no card, no sign-up."
   },
   "footer": {

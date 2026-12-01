@@ -7,30 +7,30 @@
   },
   "start": {
     "eyebrow": "Pencatatan pengeluaran di Telegram",
-    "title": "Semua pengeluaran tim dalam satu spreadsheet",
-    "underline": "dalam satu spreadsheet",
+    "title": "Semua pengeluaran tim dalam satu Google Sheets",
+    "underline": "dalam satu Google Sheets",
     "cta": "Mulai gratis",
     "flow": [
       {
         "mark": "1",
-        "title": "Kirim dokumen langsung ke bot, sebagai arsip, atau di grup kerja",
+        "title": "Kirim dokumen ke bot, sebagai arsip chat, atau ke grup kerja",
         "lines": [
-          "Struk, invoice, nota tulisan tangan — dokumen apa pun yang memuat tanggal, jumlah, dan keterangan"
+          "Struk, invoice, nota tulisan tangan, screenshot transfer — dokumen apa pun yang memuat tanggal dan jumlah"
         ]
       },
       {
         "mark": "2",
         "title": "Nota memeriksa perhitungan, menemukan duplikat dan kesalahan",
         "lines": [
-          "Yang tidak terbaca tidak ditebak, tetapi ditandai untuk diperiksa"
+          "Yang sulit terbaca tidak ditebak, tetapi ditandai untuk diperiksa"
         ]
       },
       {
         "mark": "ok",
         "title": "Selesai: semua ada di spreadsheet Google Sheets Anda",
         "lines": [
-          "Spreadsheet terisi otomatis",
-          "Pemberitahuan duplikat dan kesalahan dikirim langsung"
+          "Terlihat untuk apa dan ke siapa uang keluar",
+          "Pemberitahuan duplikat dan kesalahan langsung ke Telegram Anda"
         ]
       },
       {
@@ -54,7 +54,7 @@
       "title": "Apa yang ditunjukkan laporan",
       "points": [
         "Total pengeluaran selama periode dan jumlah pembayaran",
-        "Untuk apa dan ke siapa uang keluar: kategori pengeluaran, pemasok utama, pembayaran besar",
+        "Untuk apa, ke siapa, dan untuk proyek mana uang keluar: kategori, pemasok, pembayaran besar",
         "Kemungkinan duplikat dan kesalahan dalam dokumen: pembayaran seperti ini sebaiknya diperiksa",
         "Perbandingan dengan minggu atau bulan lalu"
       ]
@@ -62,7 +62,7 @@
     "tableTitle": "Spreadsheet Google Sheets yang terisi sendiri"
   },
   "hero": {
-    "qr": "Atau pindai dengan kamera ponsel"
+    "qr": "Atau pindai kode QR"
   },
   "nav": [
     {
@@ -79,14 +79,14 @@
     },
     {
       "href": "#data",
-      "label": "Data"
+      "label": "Data Anda"
     },
     {
       "href": "#faq",
       "label": "FAQ"
     }
   ],
-  "tableLead": "Nota membuat spreadsheet Google Sheets dan folder di Google Drive Anda, lalu memasukkan semua yang Anda kirim ke sana: 30 dokumen pertama gratis, sisanya sesuai paket. Selanjutnya spreadsheet terisi sendiri: setiap struk baru menjadi satu baris, dan lembar analitik dihitung ulang. Nota hanya memiliki akses ke spreadsheet dan folder ini.",
+  "tableLead": "Nota membuat spreadsheet Google Sheets dan folder di Google Drive Anda, lalu mencatat dokumen yang Anda kirim ke sana: 30 pertama gratis, selanjutnya sesuai paket. Setelah itu spreadsheet terisi sendiri: setiap dokumen baru menjadi satu baris, dan lembar analitik dihitung ulang. Nota hanya memiliki akses ke spreadsheet dan folder ini.",
   "analytics": {
     "screens": [
       {
@@ -132,7 +132,7 @@
       {
         "id": "insights",
         "tab": "Insights",
-        "label": "Yang perlu diperhatikan",
+        "label": "Yang perlu diperhatikan (Insights)",
         "short": "Yang perlu diperhatikan",
         "file": "/screens/insights-v2.webp",
         "w": 2385,
@@ -164,12 +164,12 @@
     "insights": "Lembar Insights: pembayaran yang berkali lipat lebih besar dari biasanya, invoice yang harus dibayar menurut jatuh tempo, duplikat berstatus \"harus dibayar\" (data uji)"
   },
   "send": {
-    "title": "Cara mengirim dokumen selanjutnya",
+    "title": "Cara mengirim dokumen",
     "items": [
       {
         "icon": "archive",
         "title": "Sebagai arsip",
-        "text": "Dokumen bulan-bulan sebelumnya dalam satu file. Tim Anda memakai WhatsApp? Ekspor chat kapan pun Anda sempat.",
+        "text": "Dokumen bulan-bulan sebelumnya dalam satu file. Tim Anda memakai WhatsApp? Ekspor chat-nya: karyawan tidak perlu mengubah apa pun.",
         "tag": "Mulai cepat",
         "tone": "green"
       },
@@ -204,7 +204,7 @@
       {
         "icon": "copy",
         "title": "Menemukan duplikat",
-        "text": "Struk yang sama dari dua orang, atau yang difoto ulang. Nota menandai duplikat agar satu invoice tidak dibayar dua kali.",
+        "text": "Satu struk dari dua karyawan atau yang difoto ulang — Nota menandai duplikat agar invoice tidak dibayar dua kali.",
         "accent": false
       },
       {
@@ -228,7 +228,7 @@
       {
         "icon": "review",
         "title": "Tidak menebak diam-diam",
-        "text": "Jika ragu, Nota menandai baris sebagai Review dan menuliskan alasannya.",
+        "text": "Jika ragu, Nota memberi baris status Review dan menuliskan alasannya.",
         "accent": false
       }
     ]
@@ -249,12 +249,12 @@
         "text": "Pembelian barang, suku cadang, bahan bakar, pembayaran tukang."
       },
       {
-        "title": "Pemilik jarak jauh",
-        "text": "Anda tetap bisa melihat pengeluaran, bahkan saat berada di negara lain."
+        "title": "Pemilik di luar negeri",
+        "text": "Setiap pengeluaran beserta struknya, tanpa perlu menelepon manajer atau akuntan."
       },
       {
         "title": "Akuntan",
-        "text": "Dokumen semua klien dalam satu spreadsheet, dengan rincian per klien."
+        "text": "Setiap klien punya grup dan Business Unit sendiri dalam satu spreadsheet bersama."
       },
       {
         "title": "Bisnis lainnya",
@@ -369,13 +369,13 @@
         "vol": "500+",
         "groups": "tanpa batas",
         "docs": "Lebih dari 500 dokumen per bulan",
-        "who": "Sistem akuntansi dari Axiom Consulting",
+        "who": "Akuntansi manajemen dari Axiom Consulting",
         "custom": "Atas permintaan",
         "services": [
           "Penyusunan akuntansi manajemen",
           "Pemilihan dan penerapan sistem: CRM, ERP",
           "Laporan untuk pemilik dan mitra",
-          "Pendampingan oleh tim Axiom Consulting"
+          "Pendampingan dari Axiom Consulting"
         ],
         "tag": "land10_price_custom",
         "cta": "Mari bicarakan",
@@ -390,7 +390,7 @@
     },
     {
       "q": "Apa itu grup",
-      "a": "Chat kerja karyawan di Telegram. Setiap grup menjadi Business Unit (Proyek) tersendiri."
+      "a": "Chat kerja di Telegram. Satu grup adalah satu proyek (kolom Business Unit)."
     },
     {
       "q": "Berapa dokumen yang dibutuhkan",
@@ -406,7 +406,7 @@
     "rows": [
       [
         "Pertama",
-        "atas arsip atau di dokumen ke-30"
+        "setelah arsip atau di dokumen ke-30"
       ],
       [
         "Setiap Senin",
@@ -445,7 +445,7 @@
         "cells": [
           [
             "yes",
-            "Tanpa Anda"
+            "Nota, otomatis"
           ],
           [
             "yes",
@@ -468,7 +468,7 @@
       {
         "name": "Admin dengan Excel",
         "when": "Hari Jumat",
-        "whenNote": "kalau sempat",
+        "whenNote": "seminggu sekali, manual",
         "cells": [
           [
             "no",
@@ -508,7 +508,7 @@
           ],
           [
             "mid",
-            "Sering dikoreksi manual"
+            "Perlu dikoreksi manual"
           ],
           [
             "yes",
@@ -528,7 +528,7 @@
       {
         "icon": "key",
         "title": "Akses hanya ke spreadsheet dan folder",
-        "text": "Keduanya dibuat sendiri oleh Nota di Google Drive Anda."
+        "text": "Spreadsheet dan folder dibuat oleh Nota di Google Drive Anda."
       },
       {
         "icon": "table",
@@ -543,7 +543,7 @@
       {
         "icon": "trash",
         "title": "Hapus dengan satu perintah",
-        "text": "Kami menghapus sidik digital dokumen dan riwayat, memutus koneksi dari Google, dan bot keluar dari semua grup. Yang tersisa hanya username Telegram Anda dan data pembayaran. Spreadsheet, folder, dan dokumen tetap di tangan Anda."
+        "text": "Kami menghapus sidik digital dan riwayat, mencabut akses ke Google Drive Anda, dan bot keluar dari semua grup. Yang tersisa hanya username Telegram Anda dan data pembayaran. Spreadsheet, folder, dan dokumen tetap di tangan Anda."
       }
     ],
     "who": "Nota dibangun dari pengalaman Axiom Consulting selama lebih dari 15 tahun di bidang pengendalian keuangan untuk bisnis di negara-negara CIS dan Asia Tenggara."
@@ -555,7 +555,7 @@
     },
     {
       "q": "Invoice dan screenshot pembayarannya dicatat jadi dua baris?",
-      "a": "Jika screenshot membuktikan pembayaran invoice yang sudah dicatat, Nota akan bertanya apa yang harus dilakukan: mencatatnya sebagai baris terpisah atau melewatinya. Pilihan ini bisa disimpan sebagai default, dan bot tidak akan bertanya lagi."
+      "a": "Jika screenshot membuktikan pembayaran invoice yang sudah dicatat, Nota akan bertanya apa yang harus dilakukan: mencatatnya sebagai baris terpisah atau melewatinya. Agar pengeluaran tidak tercatat dua kali, lewati screenshot dan beri invoice status \"Paid\" di spreadsheet. Pilihan ini bisa disimpan, dan bot tidak akan bertanya lagi."
     },
     {
       "q": "Kapan laporan pertama dikirim?",
@@ -563,7 +563,7 @@
     },
     {
       "q": "Bagaimana jika Google tidak dihubungkan?",
-      "a": "Tanpa Google, Anda hanya menerima laporan atas arsip. Spreadsheet, pemberitahuan duplikat, dan laporan terjadwal berfungsi jika Google terhubung. Bot menyimpan semua yang Anda kirim selama 7 hari: hubungkan Google dalam waktu tersebut, maka arsip beserta file yang dikirim terpisah akan dicatat ke spreadsheet. Jika tidak dihubungkan, data dihapus setelah 7 hari dan laporannya tetap ada pada Anda."
+      "a": "Tanpa Google Drive, Anda hanya menerima laporan atas arsip. Spreadsheet, pemberitahuan duplikat, dan laporan terjadwal baru berfungsi setelah Google Drive terhubung. File yang Anda kirim disimpan selama 7 hari: hubungkan Google Drive dalam waktu tersebut, maka semuanya akan dicatat ke spreadsheet. Jika tidak dihubungkan, kami menghapus file setelah 7 hari, dan laporannya tetap ada pada Anda."
     },
     {
       "q": "Apa yang terjadi setelah 30 dokumen gratis?",
@@ -571,35 +571,35 @@
     },
     {
       "q": "Apakah Nota membaca percakapan di grup?",
-      "a": "Tidak. Bot hanya memproses pesan yang berisi file dan melewati pesan teks. Dari file, bot hanya mengambil dokumen pembayaran; file lain langsung dibuang. Bot tidak menulis di grup, hanya menandai struk yang sudah dicatat dengan ✍, dan memberi tahu Anda soal duplikat lewat chat pribadi. Grup tidak wajib: struk bisa diteruskan ke bot lewat chat pribadi."
+      "a": "Tidak. Bot hanya memproses pesan yang berisi file, melewati teks, dan langsung membuang file non-pembayaran. Bot tidak menulis di grup, hanya menandai struk yang sudah dicatat dengan ✍, dan memberi tahu pemilik akun soal duplikat lewat chat pribadi. Grup tidak wajib: struk bisa diteruskan langsung ke bot."
     },
     {
       "q": "Tim saya memakai WhatsApp. Apakah bisa?",
-      "a": "Bisa. Botnya sendiri berjalan di Telegram, sedangkan arsip WhatsApp bisa diekspor langsung dari ponsel: chat → \"Ekspor chat\" dengan media. Kirim arsip ke bot kapan pun Anda sempat, atau teruskan struk satu per satu."
+      "a": "Bisa. Karyawan tidak perlu memasang apa pun. Ekspor arsip WhatsApp dari ponsel (chat → \"Ekspor chat\" dengan media), lalu kirim ke bot, atau teruskan dokumen satu per satu."
     },
     {
       "q": "Saya akuntan dan punya beberapa klien. Bagaimana cara memakainya?",
-      "a": "Satu paket dan satu spreadsheet untuk semua klien. Buat grup Telegram untuk setiap klien dan teruskan struk klien tersebut ke grupnya: Nota mencatatnya ke klien yang tepat di kolom Business Unit. Spreadsheet bisa diunduh dalam format Excel atau CSV."
+      "a": "Satu paket dan satu spreadsheet untuk semua klien. Buat grup Telegram untuk setiap klien: Nota mencatat dokumen klien tersebut di kolom Business Unit. Hingga 5 grup di paket \"Start\" dan hingga 10 di \"Growth\"."
     },
     {
       "q": "Spreadsheet-nya dalam bahasa apa?",
-      "a": "Spreadsheet dalam bahasa Inggris. Bot bisa berbahasa Rusia, Inggris, dan Indonesia, dan memahami dokumen dalam bahasa apa pun. Pembayaran dalam mata uang lain dikonversi ke mata uang Anda dengan kurs bank sentral pada tanggal pembayaran."
+      "a": "Spreadsheet, lembar, dan statusnya dalam bahasa Inggris. Bot bisa berbahasa Rusia, Inggris, dan Indonesia, dan memahami dokumen dalam bahasa apa pun."
     },
     {
       "q": "Bagaimana Nota tahu apa yang sudah dibayar?",
-      "a": "Status \"Paid\" diberikan jika dokumen itu sendiri membuktikan pembayaran, misalnya struk toko atau bukti transfer. \"To pay\" Anda tandai sendiri. Invoice yang harus dibayar terlihat di lembar Insights menurut jatuh tempo."
+      "a": "Status \"Paid\" diberikan jika dokumen itu sendiri membuktikan pembayaran, misalnya struk kasir atau screenshot transfer. Dokumen lain tidak diberi status, dan \"To pay\" Anda tandai sendiri. Invoice yang harus dibayar terlihat di lembar Insights menurut jatuh tempo."
     },
     {
       "q": "Apakah ini sistem akuntansi? Cocok untuk akuntan kami?",
-      "a": "Ini bukan sistem akuntansi: Nota menunjukkan ke mana dan kepada siapa uang keluar, serta menandai duplikat dan jumlah yang janggal. Pajak dan pelaporan tetap menjadi tugas akuntan, dan spreadsheet siap pakai dengan tautan ke dokumen asli akan berguna baginya. Spreadsheet bisa diunduh dalam format Excel atau CSV lalu diimpor ke Jurnal, Zoho, atau sistem lain; ekspor langsung belum tersedia."
+      "a": "Ini bukan sistem akuntansi: Nota menunjukkan ke mana dan kepada siapa uang keluar, serta menandai duplikat dan jumlah yang luar biasa besar. Pajak dan pelaporan tetap menjadi tugas akuntan, dan spreadsheet siap pakai dengan tautan ke dokumen asli akan berguna baginya. Spreadsheet bisa diunduh dalam format Excel atau CSV lalu diimpor ke Jurnal, Zoho, atau sistem lain."
     },
     {
       "q": "Apa yang tidak terlihat oleh Nota?",
-      "a": "Pembayaran tunai tanpa struk, pengeluaran tanpa dokumen, dan uang muka yang diberikan ke mandor. Nota tidak tahu harga pasar, tetapi pembayaran yang berkali lipat lebih besar dari biasanya akan ditandai di lembar Insights."
+      "a": "Pengeluaran tanpa dokumen: pembayaran tunai tanpa struk dan uang muka yang diberikan (misalnya ke mandor). Nota tidak tahu harga pasar, tetapi pembayaran yang berkali lipat lebih besar dari biasanya akan ditandai di lembar Insights."
     }
   ],
   "final": {
-    "title": "Kirim arsip struk Anda",
+    "title": "Kirim arsip dokumen Anda",
     "lead": "Ekspor chat kerja dan kirim arsipnya ke bot. Dalam 15 menit Anda akan melihat untuk apa uang dipakai dan apakah ada duplikat. 30 dokumen gratis, tanpa kartu pembayaran, tanpa pendaftaran."
   },
   "footer": {
