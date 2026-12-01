@@ -28,7 +28,7 @@ import { results, about } from '../../content/site';
       <h3 class="team__title">{about.title}</h3>
       <p class:list={['team__text', { tbd: about.tbd }]}>{t(about.text)}</p>
       <div class:list={['founder', { tbd: about.founder.tbd }]}>
-        <div class="founder__photo" role="img" aria-label="Место для фото">Фото</div>
+        <div class="founder__photo" aria-hidden="true">{about.founder.name.split(' ').map((w) => w[0]).join('')}</div>
         <div>
           <p class="founder__name">{about.founder.name}</p>
           <p class="founder__role">{about.founder.text ? `${about.founder.role} · ${about.founder.text}` : about.founder.role}</p>

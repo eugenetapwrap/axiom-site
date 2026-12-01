@@ -36,7 +36,14 @@ const s = services.find((x) => x.id === id)!;
           </ul>
         </div>
       </div>
-      {s.note && <p class:list={['svc__note', { tbd: s.note.tbd }]}>{t(s.note.text)}</p>}
+      {
+        (s.note || s.deliver) && (
+          <div class="svc__note">
+            {s.note && <p class:list={{ tbd: s.note.tbd }}>{t(s.note.text)}</p>}
+            {s.deliver && <p><span class="svc__deliverLbl">Вы получаете:</span> {t(s.deliver)}</p>}
+          </div>
+        )
+      }
       </div>
     </div>
 
@@ -79,6 +86,8 @@ const s = services.find((x) => x.id === id)!;
     min-width: 0;
   }
   .svc__note {
+    display: grid;
+    gap: 4px;
     padding-top: var(--s-2);
     border-top: 1px solid var(--c-line);
     font-size: var(--fs-sm);
@@ -150,5 +159,9 @@ const s = services.find((x) => x.id === id)!;
   .svc__schemeLead {
     color: var(--c-muted);
     font-size: var(--fs-sm);
+  }
+  .svc__deliverLbl {
+    color: var(--c-ink);
+    font-weight: 600;
   }
 </style>
