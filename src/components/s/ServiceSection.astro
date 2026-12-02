@@ -73,12 +73,20 @@ const s = services.find((x) => x.id === id)!;
     .svc__top {
       grid-template-columns: 1fr 1.3fr;
       gap: var(--s-7);
-      align-items: start;
+      align-items: stretch;
+    }
+    /* Пометка прижата к низу: нижние края колонок совпадают */
+    .svc__side {
+      grid-template-rows: auto 1fr;
+    }
+    .svc__note {
+      align-self: end;
     }
   }
   .svc__head {
     display: grid;
     gap: var(--s-3);
+    align-content: start;
   }
   .svc__side {
     display: grid;
