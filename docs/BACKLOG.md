@@ -5,6 +5,9 @@
 ## Ребрендинг (новая задача)
 
 - [ ] Выбрать новое название (варианты — в переписке от 01.12.2026).
+  - 02.12.2026 владелец отметил на странице выбора: Tickmark, Nitpick, Tickbox, Sheetheads, Gridly, Finerd, Table Nerds. Не понравились: ZeroDiff, Footnote. Свои варианты: Nerd Consulting, NerdMark Consulting.
+  - NerdMark: nerdmark.com занят; свободны nerdmark.co, .io, .studio, .finance, .consulting и nerdmarkconsulting.com. Компаний с таким названием быстрый поиск не нашёл (это не проверка товарного знака).
+  - Nerd Consulting: в англоязычных названиях «nerd» чаще всего означает IT-поддержку — противоречит правилу «IT не обещать».
 - [ ] Логотип под новое название; фавиконка и картинка для превью ссылок (`public/og.png`).
 - [ ] Заменить название на сайте: шапка, подвал, тексты, мета-теги, `brand` в `src/content/site.ts`.
 - [ ] Домен и почта под новое название (сейчас в контактах `evgenii@axiomco.io`).
