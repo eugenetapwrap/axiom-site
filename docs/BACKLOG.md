@@ -8,6 +8,8 @@
   - 02.12.2026 владелец отметил на странице выбора: Tickmark, Nitpick, Tickbox, Sheetheads, Gridly, Finerd, Table Nerds. Не понравились: ZeroDiff, Footnote. Свои варианты: Nerd Consulting, NerdMark Consulting.
   - NerdMark: nerdmark.com занят; свободны nerdmark.co, .io, .studio, .finance, .consulting и nerdmarkconsulting.com. Компаний с таким названием быстрый поиск не нашёл (это не проверка товарного знака).
   - Nerd Consulting: в англоязычных названиях «nerd» чаще всего означает IT-поддержку — противоречит правилу «IT не обещать».
+  - 04.12.2026, после черновых логотипов: нравятся Tickmark (звучит по-консалтинговому) и NerdMark («отметка нерда»: всё проверено). Пока оставить: FinNerd, Table Nerds, Finick (по-русски «финик» — так в шутку зовут финдиректоров). Убрать: Nitpick, SheetHeads, Fin Geek. Gridly не обсуждали.
+  - Дальше: Tickmark — tickmark.com занят, нужна проверка доменов в других зонах и товарных знаков; NerdMark — проверка товарного знака.
 - [ ] Логотип под новое название; фавиконка и картинка для превью ссылок (`public/og.png`).
 - [ ] Заменить название на сайте: шапка, подвал, тексты, мета-теги, `brand` в `src/content/site.ts`.
 - [ ] Домен и почта под новое название (сейчас в контактах `evgenii@axiomco.io`).

@@ -11,7 +11,7 @@ interface Props {
 }
 const { id, data, label } = Astro.props;
 const cols = data.columns.length;
-const L = { inside: 'Что внутри', why: 'Зачем', who: 'Кому полезно', ...data.labels };
+const L = { inside: 'Что внутри', why: 'На какой вопрос отвечает', who: 'Кому полезно', ...data.labels };
 ---
 
 <div class="ms" id={id} data-scheme style={`--cols:${cols};--sc:${data.color ?? 'var(--c-accent)'}`}>
