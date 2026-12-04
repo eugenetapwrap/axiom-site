@@ -74,7 +74,7 @@ const jsonld = [
     description: m.description,
     image: new URL(m.og, Astro.site).href,
     screenshot: new URL(isStart ? start.report.file2x : hero.report.file2x, Astro.site).href,
-    publisher: { '@type': 'Organization', name: 'Axiom Consulting' }, // url и юрлицо — после ответа основателя (аудит 15.11, вопрос 42)
+    publisher: { '@type': 'Organization', name: 'NerdMark' }, // url и юрлицо — после ответа основателя (аудит 15.11, вопрос 42)
     // Цена — за месяц; ссылка — на блок цен, а не в бота (переходы из поиска не путаются с нажатиями в ценах)
     offers: pricing.plans.filter((p) => p.month).map((p) => {
       const price = p.month!.price.replace('$', '');
@@ -560,7 +560,7 @@ const showReviews = false; // блок «Отзывы» (19.11: скрыт, по
   )}
   <footer class="footer">
     <div class="wrap">
-      <div class="brand"><Logo height={24} color="#F2F0EA" /><span>by Axiom Consulting</span></div>
+      <div class="brand"><Logo height={24} color="#F2F0EA" /><span class="by">by</span><img class="nm" src="/nerdmark-light.svg" alt="NerdMark" width="529" height="88" loading="lazy" decoding="async" /></div>
       <nav aria-label={u.docsNav}>
         <a href={guidePath[lang]}>{u.guide}</a>
         <a href={footer.terms}>{u.terms}</a>

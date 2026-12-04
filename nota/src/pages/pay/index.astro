@@ -448,7 +448,7 @@ import Logo from '../../components/Logo.astro';
     function legal() { return '<div class="pp-legal">' + linkTag(CONFIG.terms, t('terms')) + '<span>·</span>' + linkTag(CONFIG.refund, t('refund')) + '<span>·</span>' + linkTag(CONFIG.privacy, t('privacy')) + '</div>'; }
     function foot() {
       var mail = CONFIG.supportEmail ? ' · <a href="mailto:' + esc(CONFIG.supportEmail) + '">' + esc(CONFIG.supportEmail) + '</a>' : ' · support@… <mark class="todo">' + t('todo') + '</mark>';
-      return '<footer class="pp-foot"><span>© 2026 Axiom Consulting</span><span>' + t('more') + ' <a href="' + esc(CONFIG.custom) + '" target="_blank" rel="noopener">' + t('moreL') + '</a></span><span>' + t('ask') + ' — <a href="' + esc(CONFIG.support) + '" target="_blank" rel="noopener">@NotaSuppBot</a>' + mail + '</span></footer>';
+      return '<footer class="pp-foot"><span>© 2026 NerdMark</span><span>' + t('more') + ' <a href="' + esc(CONFIG.custom) + '" target="_blank" rel="noopener">' + t('moreL') + '</a></span><span>' + t('ask') + ' — <a href="' + esc(CONFIG.support) + '" target="_blank" rel="noopener">@NotaSuppBot</a>' + mail + '</span></footer>';
     }
     function ctx() {
       var d = S.d, h = '<div class="pp-card"><div class="pp-ctx"><span class="pp-sh" aria-hidden="true"></span><div><div class="pp-nm">' + esc(d.table) + '</div><div class="pp-ow">' + t('sheet') + ' · ' + t('owner') + ' ' + esc(d.owner) + '</div></div></div><div class="pp-now">';

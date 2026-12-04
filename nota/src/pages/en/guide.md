@@ -232,7 +232,7 @@ All commands are in the bot menu.
 
 ## Who makes Nota
 
-Nota was built by the team of finance professionals at Axiom Consulting: more than 15 years of expense control and financial modelling for real estate development, construction and IT projects. Nota is based on the company's own payment control system, which already works for the company's clients. More than 100,000 documents have gone through it.
+Nota was built by the team of finance professionals at NerdMark: more than 15 years of expense control and financial modelling for real estate development, construction and IT projects. Nota is based on the company's own payment control system, which already works for the company's clients. More than 100,000 documents have gone through it.
 
 ---
 

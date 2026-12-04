@@ -232,7 +232,7 @@ Semua perintah ada di menu bot.
 
 ## Siapa yang membuat Nota
 
-Nota dikembangkan oleh tim ahli keuangan Axiom Consulting: lebih dari 15 tahun pengalaman dalam pengendalian pengeluaran dan pemodelan keuangan untuk proyek pengembangan properti, konstruksi, dan IT. Dasar Nota adalah sistem pengendalian pembayaran milik sendiri yang sudah dipakai oleh klien perusahaan. Lebih dari 100.000 dokumen telah diproses melalui sistem ini.
+Nota dikembangkan oleh tim ahli keuangan NerdMark: lebih dari 15 tahun pengalaman dalam pengendalian pengeluaran dan pemodelan keuangan untuk proyek pengembangan properti, konstruksi, dan IT. Dasar Nota adalah sistem pengendalian pembayaran milik sendiri yang sudah dipakai oleh klien perusahaan. Lebih dari 100.000 dokumen telah diproses melalui sistem ini.
 
 ---
 
