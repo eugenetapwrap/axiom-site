@@ -467,7 +467,7 @@ mark.todo { background: #fff1b8; color: #6b4e00; border-radius: 4px; padding: 0 
 /* Подпись «Nota by nerd·mark» (ТЗ 04.12). Все размеры от --H — высоты логотипа Nota:
    знак 0,45 H, «by» 0,47 H, отступы 0,36 H и 0,17 H. Низ букв Nota, «by» и знака — на одной линии
    (базовая линия у логотипа Nota на 98,4% высоты, у знака на 92,7%: оба чуть опускаем). Группа всегда в одну строку. */
-.footer .brand { --H: 24px; display: flex; align-items: baseline; flex: none; white-space: nowrap; }
+.footer .brand { --H: 28px; display: flex; align-items: baseline; flex: none; white-space: nowrap; }
 .footer .brand .logo { height: var(--H); width: auto; position: relative; top: calc(var(--H) * .016); }
 .footer .brand .by { margin-left: calc(var(--H) * .36); font-size: calc(var(--H) * .47); font-weight: 400; line-height: 1; color: #a3a8ae; }
 .footer .brand .nm { margin-left: calc(var(--H) * .17); height: calc(var(--H) * .45); width: auto; position: relative; top: calc(var(--H) * .033); }
