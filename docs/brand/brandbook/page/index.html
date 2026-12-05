@@ -1018,9 +1018,12 @@ document.querySelectorAll('.dlb[data-f]').forEach(b=>b.addEventListener('click',
   const d=await getDl();
   if(!d){note.textContent='Здесь скачивание недоступно. Все файлы лежат в репозитории сайта, в папке docs/brand/brandbook.';return}
   try{
-    const r=await fetch('dl/'+f); if(!r.ok) throw {code:'missing'};
-    const blob=await r.blob();
-    await d.save({filename:f,data:blob});
+    const packed=/\.(docx|pptx|xlsx)$/.test(f);
+    const r=await fetch('dl/'+f+(packed?'.b64.txt':'')); if(!r.ok) throw {code:'missing'};
+    let data;
+    if(packed){const bin=atob((await r.text()).trim());data=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)data[i]=bin.charCodeAt(i)}
+    else data=await r.blob();
+    await d.save({filename:f,data:data});
     note.textContent='Файл '+f+' сохранён.';
   }catch(e){
     const c=e&&e.code;

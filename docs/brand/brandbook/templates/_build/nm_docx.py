@@ -74,7 +74,7 @@ def rfonts(name):
 
 
 def rpr(font=None, size=None, color=None, italic=False, caps=False,
-        spacing=None, position=None, extra=""):
+        spacing=None, position=None, kern=None, extra=""):
     """Свойства текста в правильном порядке схемы."""
     out = []
     if font:
@@ -87,6 +87,8 @@ def rpr(font=None, size=None, color=None, italic=False, caps=False,
         out.append(f'<w:color w:val="{color}"/>')
     if spacing is not None:
         out.append(f'<w:spacing w:val="{spacing}"/>')
+    if kern is not None:
+        out.append(f'<w:kern w:val="{kern}"/>')
     if position is not None:
         out.append(f'<w:position w:val="{position}"/>')
     if size:
@@ -160,7 +162,7 @@ def style_definitions():
     S.append(("Title", _style(
         "paragraph", "Title", "Title", custom=False, ui=10, next_="Subtitle",
         ppr=spacing_xml(0, 12, 34 * 1.1, "exact") + '<w:ind w:right="0"/>',
-        rpr_=rpr(F_HEAD, 34, ink, extra='<w:kern w:val="28"/>'))))
+        rpr_=rpr(F_HEAD, 34, ink, kern=28))))
 
     S.append(("Subtitle", _style(
         "paragraph", "Subtitle", "Subtitle", custom=False, ui=11, next_="Normal",
@@ -171,7 +173,7 @@ def style_definitions():
         "paragraph", "Heading1", "heading 1", custom=False, ui=9, next_="Normal",
         ppr="<w:keepNext/><w:keepLines/>" + spacing_xml(6, 14, 26, "exact")
             + '<w:outlineLvl w:val="0"/>',
-        rpr_=rpr(F_HEAD, 22, ink, extra='<w:kern w:val="24"/>'))))
+        rpr_=rpr(F_HEAD, 22, ink, kern=24))))
 
     S.append(("Heading2", _style(
         "paragraph", "Heading2", "heading 2", custom=False, ui=9, next_="Normal",
@@ -286,7 +288,8 @@ def style_definitions():
         '<w:pPr>' + spacing_xml(0, 0, golos_line(1.3)) + '</w:pPr>'
         + rpr(F_TEXT, 9, ink) +
         '<w:tblPr><w:tblBorders>'
-        '<w:top w:val="nil"/><w:left w:val="nil"/>'
+        # линия над шапкой — она же верх таблицы: 1,5 pt чернилами
+        f'<w:top w:val="single" w:sz="12" w:space="0" w:color="{INK}"/><w:left w:val="nil"/>'
         f'<w:bottom w:val="single" w:sz="4" w:space="0" w:color="{LINE}"/>'
         '<w:right w:val="nil"/>'
         f'<w:insideH w:val="single" w:sz="4" w:space="0" w:color="{LINE}"/>'

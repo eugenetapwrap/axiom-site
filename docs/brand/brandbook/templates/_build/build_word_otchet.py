@@ -221,10 +221,14 @@ def body_section(doc, orient="portrait"):
         set_page(s, "portrait", 22, 22, 25, 25, 10, 10)
         width = 160
     else:
-        set_page(s, "landscape", 15, 15, 15, 15, 7, 7)
+        # поля 15 мм; колонтитул, как и на книжных страницах, в 10 мм от края
+        set_page(s, "landscape", 15, 15, 15, 15, 10, 8)
         width = 267
     s.different_first_page_header_footer = False
-    header_wordmark(s, DOC_NAME, width)
+    hdr = header_wordmark(s, DOC_NAME, width)
+    if orient != "portrait":
+        # воздух между линией колонтитула и текстом, как на книжных страницах
+        hdr.paragraphs[0].paragraph_format.space_after = Mm(4)
     footer_page(s, CONF, width)
     return s
 
@@ -342,7 +346,7 @@ def section1(doc):
 
 
 def section2_landscape(doc):
-    heading_with_number(doc, 2, "Деньги по кварталам").paragraph_format.space_before = Pt(14)
+    heading_with_number(doc, 2, "Деньги по кварталам")
     para(doc, "План движения денег проекта: сколько приходит от продаж и сколько уходит "
               "на землю, стройку и проценты. Широкие таблицы ставим на альбомную страницу.")
     header = ["млн ₽, без НДС"]
@@ -360,7 +364,7 @@ def section2_landscape(doc):
     rows = [(n, v + [sum(v)]) for n, v in rows]
     total = ("Денежный поток за квартал", D.FLOW + [sum(D.FLOW)])
     extra = [("Накопленный поток", D.CUMULATIVE + [""])]
-    widths = [46] + [16.5] * 12 + [23]   # 267 мм — ширина текста на альбомной странице
+    widths = [52] + [16] * 12 + [23]   # 267 мм — ширина текста на альбомной странице
     p = para(doc, "Движение денег по кварталам, план", "Heading 3")
     p.paragraph_format.space_after = Pt(6)
     fin_table(doc, header, rows, total=total, widths_mm=widths, extra_rows=extra)
